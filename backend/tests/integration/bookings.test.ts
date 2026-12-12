@@ -171,4 +171,29 @@ describe('Bookings API', () => {
       expect(doubleCancel.status).toBe(409);
     });
   });
+
+  describe('GET /api/bookings/admin', () => {
+    it('returns all bookings and summary stats for admin, and rejects non-admin with 403', async () => {
+      await request(app)
+        .post(`/api/events/${upcomingEventId}/book`)
+        .set('Authorization', `Bearer ${userToken}`)
+        .send({ tickets: 2 });
+
+      const forbidden = await request(app)
+        .get('/api/bookings/admin')
+        .set('Authorization', `Bearer ${userToken}`);
+      expect(forbidden.status).toBe(403);
+
+      const ok = await request(app)
+        .get('/api/bookings/admin')
+        .set('Authorization', `Bearer ${adminToken}`);
+      expect(ok.status).toBe(200);
+      expect(ok.body.bookings).toHaveLength(1);
+      expect(ok.body.summary).toMatchObject({
+        totalBookings: 1,
+        confirmedTickets: 2,
+        totalRevenue: 100,
+      });
+    });
+  });
 });
