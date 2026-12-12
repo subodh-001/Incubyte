@@ -94,4 +94,64 @@ describe('Auth API (/api/auth)', () => {
       expect(res.status).toBe(401);
     });
   });
+
+  describe('GET & PUT /api/auth/me', () => {
+    it('returns authenticated user profile with booking stats and rejects unauthenticated requests', async () => {
+      const unauth = await request(app).get('/api/auth/me');
+      expect(unauth.status).toBe(401);
+
+      const reg = await request(app).post('/api/auth/register').send({
+        name: 'Profile User',
+        email: 'profile@example.com',
+        password: 'Password123!',
+      });
+
+      const me = await request(app)
+        .get('/api/auth/me')
+        .set('Authorization', `Bearer ${reg.body.token}`);
+
+      expect(me.status).toBe(200);
+      expect(me.body.user).toMatchObject({
+        name: 'Profile User',
+        email: 'profile@example.com',
+        role: 'USER',
+      });
+      expect(me.body.stats).toMatchObject({
+        totalBookings: 0,
+        activeTickets: 0,
+        totalSpent: 0,
+      });
+    });
+
+    it('updates name and password when currentPassword matches', async () => {
+      const reg = await request(app).post('/api/auth/register').send({
+        name: 'Old Name',
+        email: 'edit@example.com',
+        password: 'OldPassword1!',
+      });
+
+      const wrongPass = await request(app)
+        .put('/api/auth/me')
+        .set('Authorization', `Bearer ${reg.body.token}`)
+        .send({ currentPassword: 'WrongPassword!', newPassword: 'NewPassword2!' });
+      expect(wrongPass.status).toBe(401);
+
+      const updated = await request(app)
+        .put('/api/auth/me')
+        .set('Authorization', `Bearer ${reg.body.token}`)
+        .send({
+          name: 'New Name',
+          currentPassword: 'OldPassword1!',
+          newPassword: 'NewPassword2!',
+        });
+      expect(updated.status).toBe(200);
+      expect(updated.body.user.name).toBe('New Name');
+
+      const loginNew = await request(app).post('/api/auth/login').send({
+        email: 'edit@example.com',
+        password: 'NewPassword2!',
+      });
+      expect(loginNew.status).toBe(200);
+    });
+  });
 });
