@@ -11,7 +11,14 @@ import {
 } from '../../errors/AppError';
 import { signToken } from '../../middleware/auth';
 import { sendOtpEmail } from '../../utils/mailer';
-import { LoginInput, RegisterInput, SendOtpInput, VerifyOtpInput } from './auth.schema';
+import {
+  ForgotPasswordInput,
+  LoginInput,
+  RegisterInput,
+  ResetPasswordInput,
+  SendOtpInput,
+  VerifyOtpInput,
+} from './auth.schema';
 
 export interface PublicUser {
   id: number;
@@ -177,5 +184,25 @@ export class AuthService {
 
     const token = signToken({ userId: user.id, email: user.email, role: user.role });
     return { token, user };
+  }
+
+  async forgotPassword(input: ForgotPasswordInput): Promise<{ message: string; devOtp?: string }> {
+    const existing = await prisma.user.findUnique({ where: { email: input.email } });
+    if (!existing) {
+      return { message: 'If an account exists for this email, a reset code has been sent' };
+    }
+    return this.sendOtp({ email: input.email });
+  }
+
+  async resetPassword(input: ResetPasswordInput): Promise<{ message: string }> {
+    await this.verifyOtp({ email: input.email, otp: input.otp });
+
+    const passwordHash = await bcrypt.hash(input.newPassword, 10);
+    await prisma.user.update({
+      where: { email: input.email },
+      data: { passwordHash, emailVerified: true },
+    });
+
+    return { message: 'Password updated successfully' };
   }
 }
