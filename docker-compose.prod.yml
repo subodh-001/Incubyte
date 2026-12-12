@@ -1,7 +1,10 @@
 services:
   postgres:
     image: postgres:16-alpine
+    container_name: eventify-postgres
     restart: unless-stopped
+    networks:
+      - eventify_isolated_net
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-eventify}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_db_password}
@@ -17,7 +20,10 @@ services:
   backend:
     build:
       context: ./backend
+    container_name: eventify-backend
     restart: unless-stopped
+    networks:
+      - eventify_isolated_net
     depends_on:
       postgres:
         condition: service_healthy
@@ -29,15 +35,30 @@ services:
       CORS_ORIGIN: ${CORS_ORIGIN:-*}
       ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@eventify.com}
       ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Admin@123}
+      REQUIRE_EMAIL_OTP: ${REQUIRE_EMAIL_OTP:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      SMTP_FROM: ${SMTP_FROM:-"Eventify <noreply@eventify.local>"}
 
   frontend:
     build:
       context: ./frontend
+    container_name: eventify-frontend
     restart: unless-stopped
+    networks:
+      - eventify_isolated_net
     depends_on:
       - backend
     ports:
-      - "${APP_PORT:-8088}:80"
+      - "127.0.0.1:${APP_PORT:-8088}:80"
+
+networks:
+  eventify_isolated_net:
+    name: eventify_isolated_net
+    driver: bridge
 
 volumes:
   eventify_pgdata:
+    name: eventify_pgdata
