@@ -28,6 +28,17 @@ export const authApi = {
     const { data } = await apiClient.post<{ token: string; user: User }>('/auth/login', payload);
     return data;
   },
+  forgotPassword: async (email: string) => {
+    const { data } = await apiClient.post<{ message: string; devOtp?: string }>(
+      '/auth/forgot-password',
+      { email }
+    );
+    return data;
+  },
+  resetPassword: async (payload: { email: string; otp: string; newPassword: string }) => {
+    const { data } = await apiClient.post<{ message: string }>('/auth/reset-password', payload);
+    return data;
+  },
 };
 
 export const eventsApi = {

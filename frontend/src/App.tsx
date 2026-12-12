@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { Events } from './pages/Events';
+import { ForgotPassword } from './pages/ForgotPassword';
 import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { MyBookings } from './pages/MyBookings';
@@ -19,6 +20,7 @@ export default function App() {
             <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
             <Route
               path="/events"
               element={

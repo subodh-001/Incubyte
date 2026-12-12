@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { authApi } from '../api/endpoints';
 import { extractErrorMessage } from '../api/client';
@@ -8,6 +8,9 @@ import { useAuth } from '../context/AuthContext';
 export function Login() {
   const { loginUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const successNotice = (location.state as { message?: string } | null)?.message;
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
@@ -33,6 +36,12 @@ export function Login() {
           <p className="text-sm text-[#5C5852] mt-1">Access upcoming events and your tickets</p>
         </div>
 
+        {successNotice && (
+          <div className="mb-4 p-3 rounded-lg bg-[#15803D]/10 border border-[#15803D]/25 text-[#14532D] text-sm">
+            {successNotice}
+          </div>
+        )}
+
         {error && (
           <div className="mb-4 p-3 rounded-lg bg-[#B42318]/10 border border-[#B42318]/25 text-[#7A271A] text-sm">
             {error}
@@ -52,7 +61,15 @@ export function Login() {
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#171614] mb-1">Password</label>
+            <div className="flex items-center justify-between mb-1">
+              <label className="block text-sm font-medium text-[#171614]">Password</label>
+              <Link
+                to="/forgot-password"
+                className="text-xs text-[#5C5852] hover:text-[#171614] hover:underline"
+              >
+                Forgot password?
+              </Link>
+            </div>
             <div className="relative">
               <input
                 type={showPassword ? 'text' : 'password'}

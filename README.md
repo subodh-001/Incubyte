@@ -56,8 +56,12 @@ npm run dev
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
 | `GET` | `/api/health` | Public | Health check |
-| `POST` | `/api/auth/register` | Public | Register a new user |
+| `POST` | `/api/auth/register` | Public | Register a new user (with Email OTP verification) |
 | `POST` | `/api/auth/login` | Public | Log in and receive JWT |
+| `POST` | `/api/auth/send-otp` | Public | Send 6-digit Email OTP verification code |
+| `POST` | `/api/auth/verify-otp` | Public | Verify 6-digit Email OTP |
+| `POST` | `/api/auth/forgot-password` | Public | Request password reset OTP via email |
+| `POST` | `/api/auth/reset-password` | Public | Reset password using verified Email OTP |
 | `GET` | `/api/events` | Authenticated | List upcoming events |
 | `GET` | `/api/events/search` | Authenticated | Filter events by name, venue, category, date, price |
 | `POST` | `/api/events` | Admin | Create a new event |
@@ -74,16 +78,16 @@ npm run dev
 
 ### Backend (`cd backend && npm run test:coverage`)
 - **Test Suites**: 9 passed, 9 total (`auth`, `otp`, `events`, `bookings`, `health`, `edge-cases`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
-- **Tests**: 42 passed, 42 total
+- **Tests**: 46 passed, 46 total
 - **Coverage**:
-  - **Statements**: **91.74%**
-  - **Branches**: **75.53%**
-  - **Functions**: **98.71%**
-  - **Lines**: **92.11%**
+  - **Statements**: **91.78%**
+  - **Branches**: **72.25%**
+  - **Functions**: **98.82%**
+  - **Lines**: **92.13%**
 
 ### Frontend (`cd frontend && npm test`)
-- **Test Suites**: 4 passed, 4 total (`Landing.test.tsx`, `Register.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
-- **Tests**: 6 passed, 6 total
+- **Test Suites**: 6 passed, 6 total (`Landing.test.tsx`, `Register.test.tsx`, `ForgotPassword.test.tsx`, `SearchBar.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
+- **Tests**: 8 passed, 8 total
 
 ---
 
