@@ -6,6 +6,13 @@ export interface User {
   email: string;
   role: UserRole;
   emailVerified?: boolean;
+  createdAt?: string;
+}
+
+export interface ProfileStats {
+  totalBookings: number;
+  activeTickets: number;
+  totalSpent: number;
 }
 
 export interface EventItem {

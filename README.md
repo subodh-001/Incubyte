@@ -62,6 +62,8 @@ npm run dev
 | `POST` | `/api/auth/verify-otp` | Public | Verify 6-digit Email OTP |
 | `POST` | `/api/auth/forgot-password` | Public | Request password reset OTP via email |
 | `POST` | `/api/auth/reset-password` | Public | Reset password using verified Email OTP |
+| `GET` | `/api/auth/me` | Authenticated | View user profile and booking statistics |
+| `PUT` | `/api/auth/me` | Authenticated | Update profile name or change password |
 | `GET` | `/api/events` | Authenticated | List upcoming events |
 | `GET` | `/api/events/search` | Authenticated | Filter events by name, venue, category, date, price |
 | `POST` | `/api/events` | Admin | Create a new event |
@@ -78,16 +80,16 @@ npm run dev
 
 ### Backend (`cd backend && npm run test:coverage`)
 - **Test Suites**: 9 passed, 9 total (`auth`, `otp`, `events`, `bookings`, `health`, `edge-cases`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
-- **Tests**: 46 passed, 46 total
+- **Tests**: 48 passed, 48 total
 - **Coverage**:
-  - **Statements**: **91.78%**
-  - **Branches**: **72.25%**
-  - **Functions**: **98.82%**
-  - **Lines**: **92.13%**
+  - **Statements**: **90.71%**
+  - **Branches**: **71.28%**
+  - **Functions**: **98.88%**
+  - **Lines**: **91.03%**
 
 ### Frontend (`cd frontend && npm test`)
-- **Test Suites**: 6 passed, 6 total (`Landing.test.tsx`, `Register.test.tsx`, `ForgotPassword.test.tsx`, `SearchBar.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
-- **Tests**: 8 passed, 8 total
+- **Test Suites**: 7 passed, 7 total (`Landing.test.tsx`, `Register.test.tsx`, `ForgotPassword.test.tsx`, `Profile.test.tsx`, `SearchBar.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
+- **Tests**: 9 passed, 9 total
 
 ---
 

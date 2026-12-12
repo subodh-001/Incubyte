@@ -14,3 +14,4 @@ describe('ForgotPassword', () => {
     expect(screen.getByRole('button', { name: /Send reset code/i })).toBeInTheDocument();
   });
 });
+

@@ -8,6 +8,7 @@ import { ForgotPassword } from './pages/ForgotPassword';
 import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { MyBookings } from './pages/MyBookings';
+import { Profile } from './pages/Profile';
 import { Register } from './pages/Register';
 
 export default function App() {
@@ -34,6 +35,14 @@ export default function App() {
               element={
                 <ProtectedRoute>
                   <MyBookings />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Profile />
                 </ProtectedRoute>
               }
             />

@@ -54,12 +54,23 @@ export function Navbar() {
         <div className="flex items-center gap-4">
           {user ? (
             <>
-              <div className="hidden sm:flex items-center gap-2 text-sm text-[#5C5852]">
-                <span>{user.name}</span>
-                <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#EDEAE2] text-[#171614]">
+              <Link
+                to="/profile"
+                className={`flex items-center gap-2 px-2.5 py-1.5 rounded-lg text-sm transition-colors ${
+                  location.pathname === '/profile'
+                    ? 'bg-[#EDEAE2] text-[#171614]'
+                    : 'text-[#5C5852] hover:bg-[#EDEAE2]/70 hover:text-[#171614]'
+                }`}
+                title="View profile"
+              >
+                <span className="w-6 h-6 rounded-full bg-[#171614] text-[#F7F5F0] text-xs font-medium flex items-center justify-center uppercase">
+                  {user.name.slice(0, 1)}
+                </span>
+                <span className="hidden sm:inline font-medium text-[#171614]">{user.name}</span>
+                <span className="hidden sm:inline font-mono text-xs px-1.5 py-0.5 rounded bg-[#EDEAE2] text-[#5C5852]">
                   {user.role === 'ADMIN' ? 'Admin' : 'Member'}
                 </span>
-              </div>
+              </Link>
               <button
                 onClick={handleLogout}
                 className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#5C5852] hover:text-[#B42318] hover:bg-[#B42318]/5 rounded-lg transition-colors"

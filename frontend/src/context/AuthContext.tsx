@@ -4,6 +4,7 @@ import { User } from '../types';
 interface AuthContextValue {
   user: User | null;
   loginUser: (token: string, user: User) => void;
+  updateUser: (user: User) => void;
   logoutUser: () => void;
 }
 
@@ -21,6 +22,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(userData);
   };
 
+  const updateUser = (userData: User) => {
+    localStorage.setItem('user', JSON.stringify(userData));
+    setUser(userData);
+  };
+
   const logoutUser = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -28,7 +34,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loginUser, logoutUser }}>
+    <AuthContext.Provider value={{ user, loginUser, updateUser, logoutUser }}>
       {children}
     </AuthContext.Provider>
   );
@@ -41,4 +47,3 @@ export function useAuth() {
   }
   return ctx;
 }
-

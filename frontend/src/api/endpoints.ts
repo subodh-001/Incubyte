@@ -39,6 +39,21 @@ export const authApi = {
     const { data } = await apiClient.post<{ message: string }>('/auth/reset-password', payload);
     return data;
   },
+  getProfile: async () => {
+    const { data } = await apiClient.get<{
+      user: User;
+      stats: import('../types').ProfileStats;
+    }>('/auth/me');
+    return data;
+  },
+  updateProfile: async (payload: {
+    name?: string;
+    currentPassword?: string;
+    newPassword?: string;
+  }) => {
+    const { data } = await apiClient.put<{ user: User }>('/auth/me', payload);
+    return data.user;
+  },
 };
 
 export const eventsApi = {
