@@ -35,7 +35,7 @@ export function EventCard({ event, onBookClick }: Props) {
 
       <div className="pt-4 border-t border-slate-100 flex items-center justify-between">
         <div>
-          <p className="text-lg font-bold text-slate-900">${event.price.toFixed(2)}</p>
+          <p className="text-lg font-bold text-slate-900">₹{event.price.toFixed(2)}</p>
           <p className="text-xs text-slate-500">
             {isSoldOut ? 'Sold Out' : `${event.seatsAvailable} seats left`}
           </p>

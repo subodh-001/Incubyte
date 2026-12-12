@@ -34,7 +34,7 @@ async function bootstrap() {
           venue: 'Jio World Convention Centre, Mumbai',
           category: 'conference',
           dateTime: new Date(now + 10 * dayMs),
-          price: 79.99,
+          price: 799,
           seatsAvailable: 120,
         },
         {
@@ -43,7 +43,7 @@ async function bootstrap() {
           venue: 'DY Patil Stadium, Navi Mumbai',
           category: 'concert',
           dateTime: new Date(now + 18 * dayMs),
-          price: 49.5,
+          price: 499,
           seatsAvailable: 250,
         },
         {
@@ -52,7 +52,7 @@ async function bootstrap() {
           venue: 'Wankhede Stadium, Mumbai',
           category: 'sports',
           dateTime: new Date(now + 25 * dayMs),
-          price: 95.0,
+          price: 1499,
           seatsAvailable: 80,
         },
         {
@@ -61,7 +61,7 @@ async function bootstrap() {
           venue: 'NCPA Tata Theatre, Mumbai',
           category: 'theatre',
           dateTime: new Date(now + 32 * dayMs),
-          price: 60.0,
+          price: 999,
           seatsAvailable: 45,
         },
         {
@@ -70,7 +70,7 @@ async function bootstrap() {
           venue: 'Royal Opera House, Mumbai',
           category: 'concert',
           dateTime: new Date(now + 40 * dayMs),
-          price: 35.0,
+          price: 399,
           seatsAvailable: 0,
         },
         {
@@ -79,7 +79,7 @@ async function bootstrap() {
           venue: 'Bengaluru International Exhibition Centre',
           category: 'conference',
           dateTime: new Date(now + 50 * dayMs),
-          price: 110.0,
+          price: 1299,
           seatsAvailable: 60,
         },
       ],

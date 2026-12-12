@@ -57,7 +57,7 @@ export function BookModal({ event, onClose, onConfirm }: Props) {
           </div>
           <div className="flex justify-between text-sm font-medium text-slate-700 bg-slate-50 p-3 rounded-lg">
             <span>Total Price</span>
-            <span>${(event.price * (Number.isFinite(tickets) ? tickets : 0)).toFixed(2)}</span>
+            <span>₹{(event.price * (Number.isFinite(tickets) ? tickets : 0)).toFixed(2)}</span>
           </div>
           <div className="flex gap-2">
             <button

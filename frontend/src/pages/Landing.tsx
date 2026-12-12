@@ -154,7 +154,7 @@ export function Landing() {
                 </div>
                 <div>
                   <p className="text-slate-400 text-xs">Price Snapshot</p>
-                  <p className="font-semibold text-indigo-300 mt-0.5">$99.98</p>
+                  <p className="font-semibold text-indigo-300 mt-0.5">₹1,598.00</p>
                 </div>
               </div>
 

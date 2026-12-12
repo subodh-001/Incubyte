@@ -50,7 +50,7 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
           <input
             type="number"
             min="0"
-            placeholder="Min $"
+            placeholder="Min ₹"
             value={filters.minPrice}
             onChange={(e) => onChange({ ...filters, minPrice: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
@@ -58,7 +58,7 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
           <input
             type="number"
             min="0"
-            placeholder="Max $"
+            placeholder="Max ₹"
             value={filters.maxPrice}
             onChange={(e) => onChange({ ...filters, maxPrice: e.target.value })}
             className="px-3 py-2 border border-slate-300 rounded-lg text-sm"

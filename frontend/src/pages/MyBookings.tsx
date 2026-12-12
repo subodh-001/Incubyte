@@ -74,7 +74,7 @@ export function MyBookings() {
                   {b.event.venue} • {new Date(b.event.dateTime).toLocaleString()}
                 </p>
                 <p className="text-sm text-slate-500 mt-1">
-                  {b.tickets} ticket(s) • Total: <strong>${b.totalPrice.toFixed(2)}</strong> • Booked{' '}
+                  {b.tickets} ticket(s) • Total: <strong>₹{b.totalPrice.toFixed(2)}</strong> • Booked{' '}
                   {new Date(b.bookedAt).toLocaleDateString()}
                 </p>
               </div>

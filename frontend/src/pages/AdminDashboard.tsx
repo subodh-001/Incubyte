@@ -161,7 +161,7 @@ export function AdminDashboard() {
                 min="0"
                 step="0.01"
                 required
-                placeholder="Price ($)"
+                placeholder="Price (₹)"
                 value={form.price}
                 onChange={(e) => setForm({ ...form, price: e.target.value })}
                 className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
@@ -210,7 +210,7 @@ export function AdminDashboard() {
                   <h3 className="font-bold text-slate-900">{ev.name}</h3>
                 </div>
                 <p className="text-xs text-slate-500">
-                  {ev.venue} • ${ev.price} • {ev.seatsAvailable} seats
+                  {ev.venue} • ₹{ev.price} • {ev.seatsAvailable} seats
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">
