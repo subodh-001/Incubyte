@@ -5,7 +5,15 @@ This deployment is **100% isolated** so it will never disturb other production p
 - Dedicated Postgres volume: `eventify_pgdata` (PostgreSQL port `5432` stays internal to the Docker network—NOT exposed on host)
 - Frontend bound only to `127.0.0.1:${APP_PORT:-4332}` so host Nginx can reverse-proxy safely
 
-## 1. Prepare Environment on Your VPS
+## 1. Automated Setup & Launch (Recommended)
+
+Run `./deploy.sh` on your VPS—it creates `.env.prod` (prompting once for Gmail & App Password, never committed to Git), generates random DB/JWT/Admin secrets via `openssl`, starts the isolated containers, and seeds initial events if empty:
+
+```bash
+./deploy.sh
+```
+
+## 2. Manual Environment Setup (Optional)
 
 ```bash
 cp .env.prod.example .env.prod
@@ -13,14 +21,15 @@ cp .env.prod.example .env.prod
 
 Edit `.env.prod` with:
 - Strong `POSTGRES_PASSWORD`, `JWT_SECRET`, and `ADMIN_PASSWORD`
-- `CORS_ORIGIN=https://events.yourdomain.com`
+- `CORS_ORIGIN=https://events.alwaystherevault.com`
 - `APP_PORT=4332` (pick any free local port on your VPS)
 - `REQUIRE_EMAIL_OTP=true` and your SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`)
 
-## 2. Launch Isolated Stack
+Launch isolated stack:
 
 ```bash
 docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
+docker exec eventify-backend node prisma/seed.js
 ```
 
 ## 3. Connect Domain & HTTPS on Host Nginx
