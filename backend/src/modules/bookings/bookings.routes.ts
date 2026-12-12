@@ -17,6 +17,7 @@ export function createBookingsRouter(): Router {
   );
   router.post('/events/:id/book', authenticate, validateBody(bookTicketsSchema), controller.book);
   router.get('/bookings/me', authenticate, controller.myBookings);
+  router.get('/bookings/admin', authenticate, requireAdmin, controller.adminBookings);
   router.post('/bookings/:id/cancel', authenticate, controller.cancel);
 
   return router;

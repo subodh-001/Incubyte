@@ -45,6 +45,28 @@ export class BookingsService {
     return this.repo.findByUserId(userId);
   }
 
+  async getAdminBookings() {
+    const bookings = await this.repo.findAllForAdmin();
+    let confirmedTickets = 0;
+    let totalRevenue = 0;
+
+    for (const b of bookings) {
+      if (b.status === 'CONFIRMED') {
+        confirmedTickets += b.tickets;
+        totalRevenue += b.totalPrice;
+      }
+    }
+
+    return {
+      bookings,
+      summary: {
+        totalBookings: bookings.length,
+        confirmedTickets,
+        totalRevenue: Number(totalRevenue.toFixed(2)),
+      },
+    };
+  }
+
   async cancelBooking(userId: number, bookingId: number): Promise<Booking> {
     const booking = await this.repo.findByIdWithEvent(bookingId);
     if (!booking) {

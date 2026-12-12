@@ -45,6 +45,19 @@ export class BookingsController {
     }
   };
 
+  adminBookings = async (
+    _req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const result = await this.bookingsService.getAdminBookings();
+      res.json(result);
+    } catch (err) {
+      next(err);
+    }
+  };
+
   cancel = async (req: AuthenticatedRequest, res: Response, next: NextFunction): Promise<void> => {
     try {
       const bookingId = Number(req.params.id);

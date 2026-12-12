@@ -52,6 +52,16 @@ export class BookingsRepository {
     });
   }
 
+  async findAllForAdmin() {
+    return prisma.booking.findMany({
+      include: {
+        user: { select: { id: true, name: true, email: true } },
+        event: true,
+      },
+      orderBy: { bookedAt: 'desc' },
+    });
+  }
+
   async findByIdWithEvent(bookingId: number) {
     return prisma.booking.findUnique({
       where: { id: bookingId },
