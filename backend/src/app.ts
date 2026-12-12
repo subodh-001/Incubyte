@@ -2,6 +2,7 @@ import express, { Express } from 'express';
 import cors from 'cors';
 import { errorHandler } from './middleware/errorHandler';
 import { createAuthRouter } from './modules/auth/auth.routes';
+import { createEventsRouter } from './modules/events/events.routes';
 
 export function createApp(): Express {
   const app = express();
@@ -14,6 +15,7 @@ export function createApp(): Express {
   });
 
   app.use('/api/auth', createAuthRouter());
+  app.use('/api/events', createEventsRouter());
 
   app.use(errorHandler);
   return app;
