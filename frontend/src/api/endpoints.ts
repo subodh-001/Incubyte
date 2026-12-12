@@ -1,0 +1,65 @@
+import { apiClient } from './client';
+import { BookingItem, EventItem, User } from '../types';
+
+export const authApi = {
+  register: async (payload: { name: string; email: string; password: string }) => {
+    const { data } = await apiClient.post<{ token: string; user: User }>('/auth/register', payload);
+    return data;
+  },
+  login: async (payload: { email: string; password: string }) => {
+    const { data } = await apiClient.post<{ token: string; user: User }>('/auth/login', payload);
+    return data;
+  },
+};
+
+export const eventsApi = {
+  getUpcoming: async () => {
+    const { data } = await apiClient.get<{ events: EventItem[] }>('/events');
+    return data.events;
+  },
+  search: async (params: Record<string, string>) => {
+    const cleanParams = Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v.trim() !== '')
+    );
+    const { data } = await apiClient.get<{ events: EventItem[] }>('/events/search', {
+      params: cleanParams,
+    });
+    return data.events;
+  },
+  create: async (payload: Omit<EventItem, 'id'>) => {
+    const { data } = await apiClient.post<{ event: EventItem }>('/events', payload);
+    return data.event;
+  },
+  update: async (id: number, payload: Partial<Omit<EventItem, 'id'>>) => {
+    const { data } = await apiClient.put<{ event: EventItem }>(`/events/${id}`, payload);
+    return data.event;
+  },
+  remove: async (id: number) => {
+    await apiClient.delete(`/events/${id}`);
+  },
+  addSeats: async (id: number, seats: number) => {
+    const { data } = await apiClient.post<{ event: EventItem }>(`/events/${id}/add-seats`, {
+      seats,
+    });
+    return data.event;
+  },
+};
+
+export const bookingsApi = {
+  book: async (eventId: number, tickets: number) => {
+    const { data } = await apiClient.post<{ booking: BookingItem }>(`/events/${eventId}/book`, {
+      tickets,
+    });
+    return data.booking;
+  },
+  getMyBookings: async () => {
+    const { data } = await apiClient.get<{ bookings: BookingItem[] }>('/bookings/me');
+    return data.bookings;
+  },
+  cancel: async (bookingId: number) => {
+    const { data } = await apiClient.post<{ booking: BookingItem }>(
+      `/bookings/${bookingId}/cancel`
+    );
+    return data.booking;
+  },
+};
