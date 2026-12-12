@@ -6,6 +6,7 @@ import { env } from '../../config/env';
 import {
   BadRequestError,
   ConflictError,
+  NotFoundError,
   TooManyRequestsError,
   UnauthorizedError,
 } from '../../errors/AppError';
@@ -17,6 +18,7 @@ import {
   RegisterInput,
   ResetPasswordInput,
   SendOtpInput,
+  UpdateProfileInput,
   VerifyOtpInput,
 } from './auth.schema';
 
@@ -204,5 +206,76 @@ export class AuthService {
     });
 
     return { message: 'Password updated successfully' };
+  }
+
+  async getProfile(userId: number): Promise<{
+    user: PublicUser;
+    stats: { totalBookings: number; activeTickets: number; totalSpent: number };
+  }> {
+    const found = await prisma.user.findUnique({ where: { id: userId } });
+    if (!found) {
+      throw new NotFoundError('User not found');
+    }
+
+    const bookings = await prisma.booking.findMany({ where: { userId } });
+    let activeTickets = 0;
+    let totalSpent = 0;
+    for (const b of bookings) {
+      if (b.status === 'CONFIRMED') {
+        activeTickets += b.tickets;
+        totalSpent += b.totalPrice;
+      }
+    }
+
+    return {
+      user: {
+        id: found.id,
+        name: found.name,
+        email: found.email,
+        role: found.role as 'USER' | 'ADMIN',
+        emailVerified: found.emailVerified,
+        createdAt: found.createdAt,
+      },
+      stats: {
+        totalBookings: bookings.length,
+        activeTickets,
+        totalSpent: Number(totalSpent.toFixed(2)),
+      },
+    };
+  }
+
+  async updateProfile(userId: number, input: UpdateProfileInput): Promise<{ user: PublicUser }> {
+    const found = await prisma.user.findUnique({ where: { id: userId } });
+    if (!found) {
+      throw new NotFoundError('User not found');
+    }
+
+    let passwordHash = found.passwordHash;
+    if (input.newPassword) {
+      const valid = await bcrypt.compare(input.currentPassword || '', found.passwordHash);
+      if (!valid) {
+        throw new UnauthorizedError('Current password is incorrect');
+      }
+      passwordHash = await bcrypt.hash(input.newPassword, 10);
+    }
+
+    const updated = await prisma.user.update({
+      where: { id: userId },
+      data: {
+        name: input.name ?? found.name,
+        passwordHash,
+      },
+    });
+
+    return {
+      user: {
+        id: updated.id,
+        name: updated.name,
+        email: updated.email,
+        role: updated.role as 'USER' | 'ADMIN',
+        emailVerified: updated.emailVerified,
+        createdAt: updated.createdAt,
+      },
+    };
   }
 }

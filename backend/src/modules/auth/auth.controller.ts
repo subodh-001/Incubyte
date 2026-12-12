@@ -1,4 +1,5 @@
 import { Request, Response, NextFunction } from 'express';
+import { AuthenticatedRequest } from '../../middleware/auth';
 import { AuthService } from './auth.service';
 
 export class AuthController {
@@ -52,6 +53,32 @@ export class AuthController {
   resetPassword = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const result = await this.authService.resetPassword(req.body);
+      res.status(200).json(result);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  getProfile = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const result = await this.authService.getProfile(req.user!.userId);
+      res.status(200).json(result);
+    } catch (err) {
+      next(err);
+    }
+  };
+
+  updateProfile = async (
+    req: AuthenticatedRequest,
+    res: Response,
+    next: NextFunction
+  ): Promise<void> => {
+    try {
+      const result = await this.authService.updateProfile(req.user!.userId, req.body);
       res.status(200).json(result);
     } catch (err) {
       next(err);
