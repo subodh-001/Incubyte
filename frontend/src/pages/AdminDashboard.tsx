@@ -4,6 +4,9 @@ import { eventsApi } from '../api/endpoints';
 import { extractErrorMessage } from '../api/client';
 import { EventItem } from '../types';
 
+const inputClass =
+  'w-full px-3 py-2 bg-[#F7F5F0] border border-[#171614]/12 rounded-lg text-sm text-[#171614] focus:bg-white focus:border-[#171614]/40 focus:outline-none';
+
 export function AdminDashboard() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -15,7 +18,7 @@ export function AdminDashboard() {
     venue: '',
     category: 'concert',
     dateTime: '',
-    price: '50',
+    price: '799',
     seatsAvailable: '100',
   });
 
@@ -46,10 +49,10 @@ export function AdminDashboard() {
 
       if (editingId) {
         await eventsApi.update(editingId, payload);
-        setMessage({ type: 'success', text: 'Event updated successfully.' });
+        setMessage({ type: 'success', text: 'Event updated' });
       } else {
         await eventsApi.create(payload);
-        setMessage({ type: 'success', text: 'Event created successfully.' });
+        setMessage({ type: 'success', text: 'Event created' });
       }
 
       setEditingId(null);
@@ -59,7 +62,7 @@ export function AdminDashboard() {
         venue: '',
         category: 'concert',
         dateTime: '',
-        price: '50',
+        price: '799',
         seatsAvailable: '100',
       });
       loadEvents();
@@ -69,12 +72,12 @@ export function AdminDashboard() {
   };
 
   const handleDelete = async (id: number, name: string) => {
-    if (!window.confirm(`Are you sure you want to delete "${name}"?`)) {
+    if (!window.confirm(`Delete "${name}"?`)) {
       return;
     }
     try {
       await eventsApi.remove(id);
-      setMessage({ type: 'success', text: 'Event deleted.' });
+      setMessage({ type: 'success', text: 'Event deleted' });
       loadEvents();
     } catch (err) {
       setMessage({ type: 'error', text: extractErrorMessage(err) });
@@ -86,7 +89,7 @@ export function AdminDashboard() {
     if (seats < 1) return;
     try {
       await eventsApi.addSeats(id, seats);
-      setMessage({ type: 'success', text: `Added ${seats} seats.` });
+      setMessage({ type: 'success', text: `Added ${seats} seats` });
       setSeatInputs((prev) => ({ ...prev, [id]: '' }));
       loadEvents();
     } catch (err) {
@@ -95,13 +98,18 @@ export function AdminDashboard() {
   };
 
   return (
-    <div className="max-w-6xl mx-auto px-4 py-8">
+    <div className="max-w-6xl mx-auto px-6 py-8">
+      <div className="mb-6">
+        <h1 className="text-2xl font-semibold text-[#171614]">Admin box office</h1>
+        <p className="text-sm text-[#5C5852] mt-1">Manage event listings and seat capacity</p>
+      </div>
+
       {message && (
         <div
           className={`mb-4 p-3 rounded-lg border text-sm ${
             message.type === 'success'
-              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              : 'bg-red-50 border-red-200 text-red-800'
+              ? 'bg-[#15803D]/10 border-[#15803D]/25 text-[#14532D]'
+              : 'bg-[#B42318]/10 border-[#B42318]/25 text-[#7A271A]'
           }`}
         >
           {message.text}
@@ -109,26 +117,26 @@ export function AdminDashboard() {
       )}
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <div className="bg-white p-6 rounded-xl border border-slate-200 shadow-sm h-fit">
-          <h2 className="text-lg font-bold text-slate-900 mb-4">
-            {editingId ? 'Edit Event' : 'Create New Event'}
+        <div className="bg-white p-6 rounded-xl border border-[#171614]/12 h-fit">
+          <h2 className="text-base font-semibold text-[#171614] mb-4">
+            {editingId ? 'Edit event' : 'Create event'}
           </h2>
           <form onSubmit={handleSave} className="space-y-3">
             <input
               type="text"
               required
-              placeholder="Event Code (e.g. EVT-101)"
+              placeholder="Event code (e.g. EVT-101)"
               value={form.code}
               onChange={(e) => setForm({ ...form, code: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              className={`${inputClass} font-mono`}
             />
             <input
               type="text"
               required
-              placeholder="Event Name"
+              placeholder="Event name"
               value={form.name}
               onChange={(e) => setForm({ ...form, name: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              className={inputClass}
             />
             <input
               type="text"
@@ -136,12 +144,12 @@ export function AdminDashboard() {
               placeholder="Venue"
               value={form.venue}
               onChange={(e) => setForm({ ...form, venue: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              className={inputClass}
             />
             <select
               value={form.category}
               onChange={(e) => setForm({ ...form, category: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
+              className={inputClass}
             >
               <option value="concert">Concert</option>
               <option value="conference">Conference</option>
@@ -153,7 +161,7 @@ export function AdminDashboard() {
               required
               value={form.dateTime}
               onChange={(e) => setForm({ ...form, dateTime: e.target.value })}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+              className={`${inputClass} tabular-nums`}
             />
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -164,7 +172,7 @@ export function AdminDashboard() {
                 placeholder="Price (₹)"
                 value={form.price}
                 onChange={(e) => setForm({ ...form, price: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                className={`${inputClass} tabular-nums`}
               />
               <input
                 type="number"
@@ -173,22 +181,22 @@ export function AdminDashboard() {
                 placeholder="Seats"
                 value={form.seatsAvailable}
                 onChange={(e) => setForm({ ...form, seatsAvailable: e.target.value })}
-                className="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                className={`${inputClass} tabular-nums`}
               />
             </div>
             <div className="flex gap-2 pt-2">
               <button
                 type="submit"
-                className="flex-1 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg text-sm font-medium"
+                className="flex-1 flex items-center justify-center gap-1.5 bg-[#C84323] hover:bg-[#AD3619] text-white py-2 rounded-lg text-sm font-medium transition-colors"
               >
-                <Plus className="w-4 h-4" />
+                <Plus className="w-4 h-4" strokeWidth={1.5} />
                 {editingId ? 'Update' : 'Create'}
               </button>
               {editingId && (
                 <button
                   type="button"
                   onClick={() => setEditingId(null)}
-                  className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+                  className="px-3 py-2 border border-[#171614]/15 rounded-lg text-sm text-[#5C5852]"
                 >
                   Cancel
                 </button>
@@ -198,20 +206,20 @@ export function AdminDashboard() {
         </div>
 
         <div className="lg:col-span-2 space-y-3">
-          <h2 className="text-lg font-bold text-slate-900">Manage Events</h2>
+          <h2 className="text-base font-semibold text-[#171614]">Manage events</h2>
           {events.map((ev) => (
             <div
               key={ev.id}
-              className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+              className="bg-white p-4 rounded-xl border border-[#171614]/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-mono text-slate-400">{ev.code}</span>
-                  <h3 className="font-bold text-slate-900">{ev.name}</h3>
+                  <span className="text-xs font-mono text-[#847F77]">{ev.code}</span>
+                  <h3 className="font-semibold text-[#171614]">{ev.name}</h3>
                 </div>
-                <p className="text-xs text-slate-500">
-                  {ev.venue} • ₹{ev.price} •{' '}
-                  <span className="text-indigo-600 font-medium">{ev.bookedSeats ?? 0} booked</span>{' '}
+                <p className="text-xs text-[#5C5852] mt-1 tabular-nums">
+                  {ev.venue} • ₹{ev.price.toLocaleString('en-IN')} •{' '}
+                  <span className="text-[#171614] font-medium">{ev.bookedSeats ?? 0} booked</span>{' '}
                   • {ev.seatsAvailable} left
                 </p>
               </div>
@@ -224,11 +232,11 @@ export function AdminDashboard() {
                   onChange={(e) =>
                     setSeatInputs((prev) => ({ ...prev, [ev.id]: e.target.value }))
                   }
-                  className="w-20 px-2 py-1 border border-slate-300 rounded text-xs"
+                  className="w-20 px-2 py-1 bg-[#F7F5F0] border border-[#171614]/15 rounded text-xs tabular-nums"
                 />
                 <button
                   onClick={() => handleAddSeats(ev.id)}
-                  className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 rounded text-xs font-medium"
+                  className="px-2.5 py-1 bg-[#EDEAE2] hover:bg-[#E1DDD3] text-[#171614] rounded text-xs font-medium transition-colors"
                 >
                   Add
                 </button>
@@ -245,17 +253,17 @@ export function AdminDashboard() {
                       seatsAvailable: String(ev.seatsAvailable),
                     });
                   }}
-                  className="p-1.5 text-slate-600 hover:text-indigo-600 rounded"
+                  className="p-1.5 text-[#5C5852] hover:text-[#171614] rounded transition-colors"
                   title="Edit"
                 >
-                  <Edit3 className="w-4 h-4" />
+                  <Edit3 className="w-4 h-4" strokeWidth={1.5} />
                 </button>
                 <button
                   onClick={() => handleDelete(ev.id, ev.name)}
-                  className="p-1.5 text-slate-600 hover:text-red-600 rounded"
+                  className="p-1.5 text-[#5C5852] hover:text-[#B42318] rounded transition-colors"
                   title="Delete"
                 >
-                  <Trash2 className="w-4 h-4" />
+                  <Trash2 className="w-4 h-4" strokeWidth={1.5} />
                 </button>
               </div>
             </div>
@@ -265,4 +273,3 @@ export function AdminDashboard() {
     </div>
   );
 }
-

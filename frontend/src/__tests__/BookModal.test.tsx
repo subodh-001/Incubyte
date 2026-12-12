@@ -24,7 +24,7 @@ describe('BookModal', () => {
     await userEvent.clear(input);
     await userEvent.type(input, '3');
 
-    expect(screen.getByText('₹150.00')).toBeInTheDocument();
+    expect(screen.getByText('₹150')).toBeInTheDocument();
 
     await userEvent.click(screen.getByRole('button', { name: 'Confirm Booking' }));
     expect(onConfirm).toHaveBeenCalledWith(3);

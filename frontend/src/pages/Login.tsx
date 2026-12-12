@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Ticket } from 'lucide-react';
 import { authApi } from '../api/endpoints';
 import { extractErrorMessage } from '../api/client';
 import { useAuth } from '../context/AuthContext';
@@ -25,63 +24,57 @@ export function Login() {
   };
 
   return (
-    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
-        <div className="flex items-center gap-2 mb-6">
-          <div className="p-2 bg-indigo-600 rounded-lg text-white">
-            <Ticket className="w-6 h-6" />
-          </div>
-          <div>
-            <h1 className="text-2xl font-bold text-slate-900">Eventify</h1>
-            <p className="text-xs text-slate-500">Sign in to book event tickets</p>
-          </div>
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-[#F7F5F0] p-6">
+      <div className="w-full max-w-md bg-white rounded-xl border border-[#171614]/12 shadow-[0_2px_12px_rgba(23,22,20,0.05)] p-8">
+        <div className="mb-6">
+          <h1 className="text-xl font-semibold text-[#171614]">Sign in to Eventify</h1>
+          <p className="text-sm text-[#5C5852] mt-1">Access upcoming events and your tickets</p>
         </div>
 
         {error && (
-          <div className="mb-4 p-3 rounded-lg bg-red-50 border border-red-200 text-red-700 text-sm">
+          <div className="mb-4 p-3 rounded-lg bg-[#B42318]/10 border border-[#B42318]/25 text-[#7A271A] text-sm">
             {error}
           </div>
         )}
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Email</label>
+            <label className="block text-sm font-medium text-[#171614] mb-1">Email</label>
             <input
               type="email"
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#171614]/12 rounded-lg text-sm focus:bg-white focus:border-[#171614]/40 focus:outline-none"
               placeholder="you@example.com"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">Password</label>
+            <label className="block text-sm font-medium text-[#171614] mb-1">Password</label>
             <input
               type="password"
               required
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 bg-[#F7F5F0] border border-[#171614]/12 rounded-lg text-sm focus:bg-white focus:border-[#171614]/40 focus:outline-none"
               placeholder="••••••••"
             />
           </div>
           <button
             type="submit"
-            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg transition"
+            className="w-full py-2.5 bg-[#C84323] hover:bg-[#AD3619] text-white text-sm font-medium rounded-lg transition-colors"
           >
-            Sign In
+            Sign in
           </button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
-          Don&apos;t have an account?{' '}
-          <Link to="/register" className="text-indigo-600 font-medium hover:underline">
-            Register
+        <p className="mt-6 text-center text-sm text-[#5C5852]">
+          New to Eventify?{' '}
+          <Link to="/register" className="text-[#171614] font-medium hover:underline">
+            Create an account
           </Link>
         </p>
       </div>
     </div>
   );
 }
-

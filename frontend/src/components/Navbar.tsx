@@ -1,5 +1,5 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Ticket, LogOut, Shield } from 'lucide-react';
+import { LogOut, Shield, Ticket } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 export function Navbar() {
@@ -8,10 +8,10 @@ export function Navbar() {
   const navigate = useNavigate();
 
   const linkClass = (path: string) =>
-    `px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+    `px-3 py-1.5 rounded-lg text-sm font-medium transition-colors ${
       location.pathname === path
-        ? 'bg-indigo-50 text-indigo-700'
-        : 'text-slate-600 hover:bg-slate-100'
+        ? 'bg-[#171614] text-[#F7F5F0]'
+        : 'text-[#5C5852] hover:text-[#171614] hover:bg-[#EDEAE2]'
     }`;
 
   const handleLogout = () => {
@@ -20,24 +20,30 @@ export function Navbar() {
   };
 
   return (
-    <header className="bg-white border-b border-slate-200 sticky top-0 z-20">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <Link to="/" className="flex items-center gap-2 font-bold text-lg text-slate-900">
-            <Ticket className="w-5 h-5 text-indigo-600" />
-            <span>Eventify</span>
+    <header className="bg-[#F7F5F0]/95 backdrop-blur-sm border-b border-[#171614]/10 sticky top-0 z-20">
+      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+        <div className="flex items-center gap-8">
+          <Link to="/" className="flex items-center gap-2.5 text-[#171614]">
+            <span className="w-7 h-7 rounded-lg bg-[#C84323] text-white flex items-center justify-center">
+              <Ticket className="w-4 h-4" strokeWidth={1.5} />
+            </span>
+            <span className="font-semibold text-base tracking-tight">Eventify</span>
           </Link>
+
           {user && (
             <nav className="flex items-center gap-1">
+              <Link to="/" className={linkClass('/')}>
+                Box office
+              </Link>
               <Link to="/events" className={linkClass('/events')}>
-                Upcoming Events
+                All events
               </Link>
               <Link to="/bookings" className={linkClass('/bookings')}>
-                My Bookings
+                My bookings
               </Link>
               {user.role === 'ADMIN' && (
-                <Link to="/admin" className={`${linkClass('/admin')} flex items-center gap-1`}>
-                  <Shield className="w-4 h-4" />
+                <Link to="/admin" className={`${linkClass('/admin')} flex items-center gap-1.5`}>
+                  <Shield className="w-4 h-4" strokeWidth={1.5} />
                   Admin
                 </Link>
               )}
@@ -45,34 +51,36 @@ export function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-4">
           {user ? (
             <>
-              <span className="text-sm text-slate-600 hidden sm:inline">
-                {user.name}{' '}
-                <span className="text-xs px-2 py-0.5 bg-slate-100 rounded-full">{user.role}</span>
-              </span>
+              <div className="hidden sm:flex items-center gap-2 text-sm text-[#5C5852]">
+                <span>{user.name}</span>
+                <span className="font-mono text-xs px-2 py-0.5 rounded bg-[#EDEAE2] text-[#171614]">
+                  {user.role === 'ADMIN' ? 'Admin' : 'Member'}
+                </span>
+              </div>
               <button
                 onClick={handleLogout}
-                className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium text-[#5C5852] hover:text-[#B42318] hover:bg-[#B42318]/5 rounded-lg transition-colors"
               >
-                <LogOut className="w-4 h-4" />
-                Logout
+                <LogOut className="w-4 h-4" strokeWidth={1.5} />
+                Sign out
               </button>
             </>
           ) : (
             <>
               <Link
                 to="/login"
-                className="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900 rounded-lg transition"
+                className="px-3 py-1.5 text-sm font-medium text-[#5C5852] hover:text-[#171614] transition-colors"
               >
-                Sign In
+                Sign in
               </Link>
               <Link
                 to="/register"
-                className="px-4 py-1.5 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition"
+                className="px-4 py-2 text-sm font-medium bg-[#171614] hover:bg-[#2C2A26] text-[#F7F5F0] rounded-lg transition-colors"
               >
-                Get Started
+                Create account
               </Link>
             </>
           )}

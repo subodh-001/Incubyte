@@ -5,14 +5,8 @@ import {
   CalendarCheck,
   CheckCircle2,
   Lock,
-  Mic2,
   RefreshCw,
   ShieldCheck,
-  Sparkles,
-  Theater,
-  Ticket,
-  Trophy,
-  Users,
   XCircle,
 } from 'lucide-react';
 import { bookingsApi, eventsApi } from '../api/endpoints';
@@ -24,11 +18,11 @@ import { useAuth } from '../context/AuthContext';
 import { EventItem } from '../types';
 
 const categoryPills = [
-  { id: '', label: 'All Events', icon: Sparkles },
-  { id: 'concert', label: 'Concert', icon: Mic2 },
-  { id: 'conference', label: 'Conference', icon: Users },
-  { id: 'sports', label: 'Sports', icon: Trophy },
-  { id: 'theatre', label: 'Theatre', icon: Theater },
+  { id: '', label: 'All events' },
+  { id: 'concert', label: 'Concert' },
+  { id: 'conference', label: 'Conference' },
+  { id: 'sports', label: 'Sports' },
+  { id: 'theatre', label: 'Theatre' },
 ];
 
 const emptyFilters: SearchFilters = {
@@ -159,7 +153,7 @@ export function Landing() {
       activeFilters.maxPrice &&
       Number(activeFilters.minPrice) > Number(activeFilters.maxPrice)
     ) {
-      setBanner({ type: 'error', text: 'Minimum price cannot be greater than maximum price.' });
+      setBanner({ type: 'error', text: 'Minimum price cannot be greater than maximum price' });
       return;
     }
 
@@ -168,7 +162,7 @@ export function Landing() {
       activeFilters.endDate &&
       new Date(activeFilters.startDate) > new Date(activeFilters.endDate)
     ) {
-      setBanner({ type: 'error', text: 'Start date cannot be after end date.' });
+      setBanner({ type: 'error', text: 'Start date cannot be after end date' });
       return;
     }
 
@@ -249,7 +243,7 @@ export function Landing() {
       await bookingsApi.book(selectedEvent.id, tickets);
       setBanner({
         type: 'success',
-        text: `Booked ${tickets} ticket(s) for ${selectedEvent.name}!`,
+        text: `Confirmed ${tickets} ticket(s) for ${selectedEvent.name}`,
       });
       setSelectedEvent(null);
       loadEvents(filters);
@@ -259,135 +253,138 @@ export function Landing() {
   };
 
   return (
-    <div className="bg-slate-50 text-slate-900">
-      {/* Compact Modern Hero */}
-      <section className="relative overflow-hidden bg-white border-b border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+    <div className="bg-[#F7F5F0] text-[#171614]">
+      {/* Editorial Box-Office Hero */}
+      <section className="border-b border-[#171614]/10">
+        <div className="max-w-6xl mx-auto px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-100 text-indigo-700 text-xs font-semibold">
-              <Ticket className="w-3.5 h-3.5" />
-              <span>Real-time Seat Inventory • Instant INR Booking</span>
-            </div>
-
-            <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-slate-900 leading-tight">
-              Book live events with{' '}
-              <span className="text-indigo-600">zero double-booking</span> and instant control.
-            </h1>
-
-            <p className="text-base sm:text-lg text-slate-600 max-w-xl leading-relaxed">
-              Discover concerts, tech summits, cricket clashes, and theatre across India. Pick
-              your seats below and confirm in seconds.
+            <p className="font-mono text-xs text-[#5C5852]">
+              Mumbai • Bengaluru • Live Box Office
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#171614] leading-[1.12]">
+              Reserve seats for concerts, tech summits, sports, and theatre across India
+            </h1>
+
+            <p className="text-base text-[#5C5852] max-w-xl leading-relaxed">
+              Every seat count updates live as tickets are booked or cancelled. Pick a show below,
+              choose your ticket count, and lock your seats at the listed price.
+            </p>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               {user ? (
                 <>
                   <a
                     href="#upcoming-events"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C84323] hover:bg-[#AD3619] text-white text-sm font-medium rounded-lg transition-colors"
                   >
-                    Browse &amp; Book Below
-                    <ArrowRight className="w-4 h-4" />
+                    Browse upcoming events
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </a>
                   <Link
                     to="/bookings"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl border border-slate-300 transition"
+                    className="text-sm font-medium text-[#171614] hover:text-[#C84323] transition-colors"
                   >
-                    My Bookings
+                    View my bookings
                   </Link>
                 </>
               ) : (
                 <>
                   <Link
                     to="/register"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold rounded-xl shadow-sm transition"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#C84323] hover:bg-[#AD3619] text-white text-sm font-medium rounded-lg transition-colors"
                   >
-                    Get Started Free
-                    <ArrowRight className="w-4 h-4" />
+                    Get started
+                    <ArrowRight className="w-4 h-4" strokeWidth={1.5} />
                   </Link>
                   <Link
                     to="/login"
-                    className="inline-flex items-center gap-2 px-5 py-3 bg-white hover:bg-slate-50 text-slate-800 font-semibold rounded-xl border border-slate-300 transition"
+                    className="text-sm font-medium text-[#171614] hover:text-[#C84323] transition-colors"
                   >
-                    Sign In
+                    Sign in
                   </Link>
                 </>
               )}
             </div>
           </div>
 
-          {/* Interactive Featured Pass Card */}
+          {/* Printed Physical Ticket Stub Visual */}
           <div className="lg:col-span-5">
-            <div className="bg-slate-900 text-white rounded-2xl p-6 shadow-xl border border-slate-800 space-y-5">
-              <div className="flex items-center justify-between border-b border-slate-800 pb-4">
-                <div>
-                  <p className="text-xs uppercase tracking-wider text-indigo-400 font-semibold">
-                    Featured Pass
-                  </p>
-                  <h2 className="text-xl font-bold mt-0.5">Global Tech &amp; AI Summit 2027</h2>
+            <div className="bg-white rounded-xl border border-[#171614]/15 shadow-[0_6px_24px_rgba(23,22,20,0.06)]">
+              <div className="p-6">
+                <div className="flex items-center justify-between border-b border-[#171614]/10 pb-4 mb-4">
+                  <div>
+                    <span className="font-mono text-xs text-[#847F77]">Admit Two • Section A</span>
+                    <h2 className="text-lg font-semibold text-[#171614] mt-0.5">
+                      Techfest IIT Bombay
+                    </h2>
+                  </div>
+                  <span className="font-mono text-xs px-2 py-1 rounded bg-[#15803D]/10 text-[#15803D]">
+                    Confirmed
+                  </span>
                 </div>
-                <span className="px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 text-xs font-semibold">
-                  LIVE
-                </span>
+
+                <div className="grid grid-cols-2 gap-4 text-sm">
+                  <div>
+                    <span className="text-xs text-[#847F77] block">Venue</span>
+                    <span className="font-medium text-[#171614]">IIT Bombay, Powai</span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#847F77] block">Event code</span>
+                    <span className="font-mono text-[#171614]">EVT-IITB-101</span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#847F77] block">Booked seats</span>
+                    <span className="tabular-nums font-medium text-[#171614]">55 / 150</span>
+                  </div>
+                  <div>
+                    <span className="text-xs text-[#847F77] block">Price per seat</span>
+                    <span className="tabular-nums font-semibold text-[#C84323]">₹799</span>
+                  </div>
+                </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4 text-sm">
-                <div>
-                  <p className="text-slate-400 text-xs">Venue</p>
-                  <p className="font-medium mt-0.5">Jio World Centre, Mumbai</p>
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs">Event Code</p>
-                  <p className="font-mono font-medium mt-0.5">EVT-CONF-101</p>
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs">Tickets</p>
-                  <p className="font-medium mt-0.5">Instant Confirmation</p>
-                </div>
-                <div>
-                  <p className="text-slate-400 text-xs">Starting From</p>
-                  <p className="font-semibold text-indigo-300 mt-0.5">₹799.00</p>
-                </div>
+              <div className="relative flex items-center px-3">
+                <span className="w-3 h-6 -ml-3 rounded-r-full bg-[#F7F5F0] border-y border-r border-[#171614]/15" />
+                <div className="flex-1 border-t border-dashed border-[#171614]/20" />
+                <span className="w-3 h-6 -mr-3 rounded-l-full bg-[#F7F5F0] border-y border-l border-[#171614]/15" />
               </div>
 
-              <div className="pt-4 border-t border-dashed border-slate-700 flex items-center justify-between text-xs text-slate-400">
-                <span>Protected by Atomic Transactions</span>
-                <span className="text-white font-medium">Zero Overbooking</span>
+              <div className="px-6 py-4 flex items-center justify-between text-xs text-[#5C5852]">
+                <span className="font-mono">NO-OVERBOOK-LOCK</span>
+                <span className="tabular-nums">Instant refund before start</span>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Live Interactive Events Marketplace right on Landing Page */}
-      <section id="upcoming-events" className="max-w-6xl mx-auto px-4 py-12">
+      {/* Live Upcoming Events Box Office */}
+      <section id="upcoming-events" className="max-w-6xl mx-auto px-6 py-12">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
           <div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-slate-900">Upcoming Events</h2>
-            <p className="text-slate-600 mt-1 text-sm">
+            <h2 className="text-2xl font-semibold text-[#171614]">Upcoming events</h2>
+            <p className="text-sm text-[#5C5852] mt-1">
               {user
-                ? 'Select any event below to book tickets instantly.'
-                : 'Preview upcoming events — sign in or register to lock your seats.'}
+                ? 'Choose an event below to reserve tickets'
+                : 'Previewing 9 upcoming events — sign in to book tickets'}
             </p>
           </div>
 
-          {/* Interactive Category Pills */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {categoryPills.map((pill) => {
-              const Icon = pill.icon;
               const active = filters.category === pill.id;
               return (
                 <button
                   key={pill.label}
                   type="button"
                   onClick={() => handleCategorySelect(pill.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
                     active
-                      ? 'bg-indigo-600 text-white border-indigo-600 shadow-sm'
-                      : 'bg-white text-slate-700 border-slate-200 hover:border-indigo-300'
+                      ? 'bg-[#171614] text-[#F7F5F0] border-[#171614]'
+                      : 'bg-white text-[#5C5852] border-[#171614]/12 hover:border-[#171614]/30'
                   }`}
                 >
-                  <Icon className="w-3.5 h-3.5" />
                   {pill.label}
                 </button>
               );
@@ -397,16 +394,16 @@ export function Landing() {
 
         {banner && (
           <div
-            className={`mb-4 p-3.5 rounded-xl border text-sm flex items-center gap-2 ${
+            className={`mb-4 p-3.5 rounded-lg border text-sm flex items-center gap-2 ${
               banner.type === 'success'
-                ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
-                : 'bg-red-50 border-red-200 text-red-800'
+                ? 'bg-[#15803D]/10 border-[#15803D]/25 text-[#14532D]'
+                : 'bg-[#B42318]/10 border-[#B42318]/25 text-[#7A271A]'
             }`}
           >
             {banner.type === 'success' ? (
-              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <CheckCircle2 className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             ) : (
-              <XCircle className="w-4 h-4 shrink-0" />
+              <XCircle className="w-4 h-4 shrink-0" strokeWidth={1.5} />
             )}
             <span>{banner.text}</span>
           </div>
@@ -421,20 +418,20 @@ export function Landing() {
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((n) => (
+            {[1, 2, 3, 4, 5, 6].map((n) => (
               <div
                 key={n}
-                className="h-64 rounded-2xl bg-white border border-slate-200 animate-pulse p-5"
+                className="h-60 rounded-xl bg-white border border-[#171614]/10 p-5"
               />
             ))}
           </div>
         ) : events.length === 0 ? (
-          <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 text-slate-500">
+          <div className="text-center py-12 bg-white rounded-xl border border-[#171614]/12 text-[#5C5852] text-sm">
             No upcoming events match your search.{' '}
             <button
               type="button"
               onClick={handleReset}
-              className="text-indigo-600 font-semibold hover:underline ml-1"
+              className="text-[#C84323] font-medium hover:underline ml-1"
             >
               Reset filters
             </button>
@@ -446,43 +443,42 @@ export function Landing() {
                 key={ev.id}
                 event={ev}
                 onBookClick={handleBookClick}
-                bookLabel={user ? 'Book' : 'Sign in to Book'}
+                bookLabel={user ? 'Book' : 'Sign in to book'}
               />
             ))}
           </div>
         )}
       </section>
 
-      {/* Reliability Guarantees */}
-      <section className="bg-white border-t border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 flex gap-4">
-            <Lock className="w-6 h-6 text-indigo-600 shrink-0 mt-0.5" />
+      {/* Quiet Guarantees Strip */}
+      <section className="border-t border-[#171614]/10 bg-white">
+        <div className="max-w-6xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="flex gap-3.5">
+            <Lock className="w-4 h-4 text-[#5C5852] shrink-0 mt-1" strokeWidth={1.5} />
             <div>
-              <h3 className="font-bold text-slate-900">Concurrency Safe</h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Atomic seat locking inside database transactions prevents overbooking under
-                simultaneous checkouts.
+              <h3 className="text-sm font-semibold text-[#171614]">Atomic seat locking</h3>
+              <p className="text-sm text-[#5C5852] mt-1">
+                Database transactions verify seat counts before decrementing inventory, preventing
+                concurrent overbooking.
               </p>
             </div>
           </div>
-          <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 flex gap-4">
-            <RefreshCw className="w-6 h-6 text-indigo-600 shrink-0 mt-0.5" />
+          <div className="flex gap-3.5">
+            <RefreshCw className="w-4 h-4 text-[#5C5852] shrink-0 mt-1" strokeWidth={1.5} />
             <div>
-              <h3 className="font-bold text-slate-900">Pre-Event Cancellation</h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Cancel confirmed tickets anytime before the event starts and seats return to the
-                pool immediately.
+              <h3 className="text-sm font-semibold text-[#171614]">Pre-event cancellation</h3>
+              <p className="text-sm text-[#5C5852] mt-1">
+                Confirmed bookings can be cancelled anytime before event start, returning seats
+                immediately.
               </p>
             </div>
           </div>
-          <div className="p-5 rounded-xl bg-slate-50 border border-slate-200 flex gap-4">
-            <ShieldCheck className="w-6 h-6 text-indigo-600 shrink-0 mt-0.5" />
+          <div className="flex gap-3.5">
+            <ShieldCheck className="w-4 h-4 text-[#5C5852] shrink-0 mt-1" strokeWidth={1.5} />
             <div>
-              <h3 className="font-bold text-slate-900">Admin Controls</h3>
-              <p className="text-sm text-slate-600 mt-1">
-                Role-protected admin console to create, edit, delete events, and top up seat
-                capacity.
+              <h3 className="text-sm font-semibold text-[#171614]">Admin inventory tools</h3>
+              <p className="text-sm text-[#5C5852] mt-1">
+                Role-restricted console to publish schedules, update details, and add extra seats.
               </p>
             </div>
           </div>
@@ -490,25 +486,25 @@ export function Landing() {
       </section>
 
       {/* Footer */}
-      <footer className="bg-white border-t border-slate-200">
-        <div className="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
-          <div className="flex items-center gap-2 font-semibold text-slate-800">
-            <CalendarCheck className="w-4 h-4 text-indigo-600" />
+      <footer className="border-t border-[#171614]/10 bg-[#F7F5F0]">
+        <div className="max-w-6xl mx-auto px-6 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#5C5852]">
+          <div className="flex items-center gap-2 font-medium text-[#171614]">
+            <CalendarCheck className="w-4 h-4 text-[#C84323]" strokeWidth={1.5} />
             <span>Eventify</span>
           </div>
-          <p>Built with TDD • Node.js, Express, Prisma, React &amp; Tailwind CSS</p>
+          <p>Event Ticket Booking System</p>
           <div className="flex items-center gap-4">
             {user ? (
-              <Link to="/bookings" className="text-indigo-600 hover:underline font-medium">
-                My Bookings
+              <Link to="/bookings" className="text-[#171614] hover:underline font-medium">
+                My bookings
               </Link>
             ) : (
               <>
-                <Link to="/login" className="hover:text-slate-900">
-                  Sign In
+                <Link to="/login" className="hover:text-[#171614]">
+                  Sign in
                 </Link>
-                <Link to="/register" className="text-indigo-600 hover:underline font-medium">
-                  Register
+                <Link to="/register" className="text-[#171614] hover:underline font-medium">
+                  Create account
                 </Link>
               </>
             )}

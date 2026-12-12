@@ -17,30 +17,33 @@ interface Props {
   onReset?: () => void;
 }
 
+const inputStyle =
+  'px-3 py-2 bg-[#F7F5F0] border border-[#171614]/12 rounded-lg text-sm text-[#171614] placeholder:text-[#847F77] focus:bg-white focus:border-[#171614]/40 focus:outline-none transition-colors';
+
 export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
   return (
-    <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
+    <div className="bg-white p-4 rounded-xl border border-[#171614]/12 mb-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <input
           type="text"
-          placeholder="Search event name..."
+          placeholder="Event name"
           value={filters.name}
           onChange={(e) => onChange({ ...filters, name: e.target.value })}
-          className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+          className={inputStyle}
         />
         <input
           type="text"
-          placeholder="Venue..."
+          placeholder="Venue or city"
           value={filters.venue}
           onChange={(e) => onChange({ ...filters, venue: e.target.value })}
-          className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+          className={inputStyle}
         />
         <select
           value={filters.category}
           onChange={(e) => onChange({ ...filters, category: e.target.value })}
-          className="px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"
+          className={inputStyle}
         >
-          <option value="">All Categories</option>
+          <option value="">All categories</option>
           <option value="concert">Concert</option>
           <option value="conference">Conference</option>
           <option value="sports">Sports</option>
@@ -53,7 +56,7 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
             placeholder="Min ₹"
             value={filters.minPrice}
             onChange={(e) => onChange({ ...filters, minPrice: e.target.value })}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+            className={`${inputStyle} tabular-nums`}
           />
           <input
             type="number"
@@ -61,7 +64,7 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
             placeholder="Max ₹"
             value={filters.maxPrice}
             onChange={(e) => onChange({ ...filters, maxPrice: e.target.value })}
-            className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+            className={`${inputStyle} tabular-nums`}
           />
         </div>
         <input
@@ -69,32 +72,32 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
           aria-label="Start Date"
           value={filters.startDate}
           onChange={(e) => onChange({ ...filters, startDate: e.target.value })}
-          className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+          className={`${inputStyle} tabular-nums`}
         />
         <input
           type="date"
           aria-label="End Date"
           value={filters.endDate}
           onChange={(e) => onChange({ ...filters, endDate: e.target.value })}
-          className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
+          className={`${inputStyle} tabular-nums`}
         />
         <div className="lg:col-span-2 flex gap-2">
           <button
             type="button"
             onClick={onSearch}
-            className="flex-1 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+            className="flex-1 flex items-center justify-center gap-2 bg-[#171614] hover:bg-[#2C2A26] text-[#F7F5F0] px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
-            <Search className="w-4 h-4" />
-            Search Events
+            <Search className="w-4 h-4" strokeWidth={1.5} />
+            Search
           </button>
           {onReset && (
             <button
               type="button"
               onClick={onReset}
-              className="flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-medium transition"
+              className="flex items-center justify-center gap-1.5 px-3 py-2 border border-[#171614]/15 hover:bg-[#F7F5F0] text-[#5C5852] rounded-lg text-sm font-medium transition-colors"
               title="Clear filters"
             >
-              <RotateCcw className="w-4 h-4" />
+              <RotateCcw className="w-4 h-4" strokeWidth={1.5} />
               Clear
             </button>
           )}
