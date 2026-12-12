@@ -1,0 +1,104 @@
+# Eventify — Event Ticket Booking System
+
+A full-stack Event Ticket Booking System engineered with a **Controller → Service → Repository** (SOLID) architecture, **Prisma ORM + SQLite**, **Jest + Supertest** (94.78% coverage), and a **React + TypeScript + React Router + Axios + Tailwind CSS** SPA tested with **Vitest + React Testing Library**.
+
+---
+
+## Features
+
+- **Authentication & Role-Based Access**: JWT-based authentication (`POST /api/auth/register`, `POST /api/auth/login`) with `bcryptjs` password hashing and `USER` / `ADMIN` roles.
+- **Events Management (Admin)**: Create, update, delete events, and add seats (`POST /api/events/:id/add-seats`), enforcing unique event `code` values (`409 Conflict` on duplicates).
+- **Upcoming Events & Search**: Multi-criteria search combining `name`, `venue`, `category`, `startDate`/`endDate`, and `minPrice`/`maxPrice`.
+- **Transactional Ticket Booking**: Conditional atomic update (`seatsAvailable >= tickets`) inside `prisma.$transaction` to prevent overbooking under concurrent requests, plus price snapshot (`totalPrice = price * tickets`) and past-event validation.
+- **My Bookings & Cancellation**: Users can view their bookings and cancel `CONFIRMED` bookings before the event starts (returning seats atomically; double-cancel returns `409 Conflict`).
+
+---
+
+## Setup & Run Locally
+
+### Quick Start (Recommended)
+
+```bash
+./start.sh
+```
+
+This syncs Prisma, starts the backend (`http://localhost:4000`), and starts the frontend (`http://localhost:5173`).
+
+Default seeded admin credentials:
+- **Email**: `admin@eventify.com`
+- **Password**: `Admin@123`
+
+### Manual Setup
+
+#### 1. Backend
+```bash
+cd backend
+cp .env.example .env
+npm install
+npx prisma generate
+npx prisma db push
+npm run dev
+```
+
+*(Optional PostgreSQL via Docker: run `docker compose up -d` from root and update `DATABASE_URL` + Prisma `provider = "postgresql"`.)*
+
+#### 2. Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+---
+
+## API Endpoints
+
+| Method | Endpoint | Access | Description |
+|---|---|---|---|
+| `GET` | `/api/health` | Public | Health check |
+| `POST` | `/api/auth/register` | Public | Register a new user |
+| `POST` | `/api/auth/login` | Public | Log in and receive JWT |
+| `GET` | `/api/events` | Authenticated | List upcoming events |
+| `GET` | `/api/events/search` | Authenticated | Filter events by name, venue, category, date, price |
+| `POST` | `/api/events` | Admin | Create a new event |
+| `PUT` | `/api/events/:id` | Admin | Update an event |
+| `DELETE` | `/api/events/:id` | Admin | Delete an event |
+| `POST` | `/api/events/:id/add-seats` | Admin | Add seats to an event |
+| `POST` | `/api/events/:id/book` | Authenticated | Book tickets for an event |
+| `GET` | `/api/bookings/me` | Authenticated | Get logged-in user's bookings |
+| `POST` | `/api/bookings/:id/cancel` | Authenticated (Owner) | Cancel booking before event starts |
+
+---
+
+## Test Report & Coverage
+
+### Backend (`cd backend && npm run test:coverage`)
+- **Test Suites**: 7 passed, 7 total (`auth`, `events`, `bookings`, `health`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
+- **Tests**: 32 passed, 32 total
+- **Coverage**:
+  - **Statements**: **94.78%**
+  - **Branches**: **79.67%**
+  - **Functions**: **100%**
+  - **Lines**: **94.78%**
+
+### Frontend (`cd frontend && npm test`)
+- **Test Suites**: 2 passed, 2 total (`EventCard.test.tsx`, `BookModal.test.tsx`)
+- **Tests**: 4 passed, 4 total
+
+---
+
+## My AI Usage
+
+- **AI Tools Used**: Antigravity (Google Deepmind AI coding assistant).
+- **How They Were Used**:
+  - Designed the Controller → Service → Repository layered architecture with Prisma ORM and injectable `Clock` utilities for deterministic date testing.
+  - Followed strict **Red-Green-Refactor** TDD: wrote failing unit and integration tests first, committed them (`RED`), and then implemented the services, repositories, controllers, and routes (`GREEN`).
+  - Scaffolded the React Router, Axios client, AuthContext, Tailwind components, and Vitest + React Testing Library tests.
+- **Reflection**:
+  - Structuring business logic in dedicated service classes and writing tests before implementation ensured every edge case (concurrent booking protection, duplicate event codes, price snapshots, and double-cancellation guards) was verified continuously.
+
+---
+
+## Screenshots
+
+*(Add screenshots of the Login, Events Dashboard, Book Modal, My Bookings, and Admin Dashboard here before final submission.)*
