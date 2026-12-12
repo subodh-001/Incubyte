@@ -19,7 +19,7 @@ export function Register() {
     try {
       const res = await authApi.register({ name, email, password });
       loginUser(res.token, res.user);
-      navigate('/events');
+      navigate('/');
     } catch (err) {
       setError(extractErrorMessage(err));
     }

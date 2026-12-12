@@ -18,7 +18,7 @@ export function Login() {
     try {
       const res = await authApi.login({ email, password });
       loginUser(res.token, res.user);
-      navigate('/events');
+      navigate('/');
     } catch (err) {
       setError(extractErrorMessage(err));
     }
