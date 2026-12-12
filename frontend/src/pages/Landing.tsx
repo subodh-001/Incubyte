@@ -135,6 +135,39 @@ const guestShowcaseEvents: EventItem[] = [
     seatsAvailable: 110,
     bookedSeats: 70,
   },
+  {
+    id: 110,
+    code: 'EVT-NH7-110',
+    name: 'NH7 Weekender — Pune Edition',
+    venue: 'Mahalakshmi Lawns, Pune',
+    category: 'concert',
+    dateTime: new Date(Date.now() + 45 * 86400_000).toISOString(),
+    price: 1799,
+    seatsAvailable: 88,
+    bookedSeats: 162,
+  },
+  {
+    id: 111,
+    code: 'EVT-PKL-111',
+    name: 'Pro Kabaddi — Bengaluru Bulls Night',
+    venue: 'Kanteerava Indoor Stadium, Bengaluru',
+    category: 'sports',
+    dateTime: new Date(Date.now() + 48 * 86400_000).toISOString(),
+    price: 749,
+    seatsAvailable: 65,
+    bookedSeats: 135,
+  },
+  {
+    id: 112,
+    code: 'EVT-RANG-112',
+    name: 'Ranga Shankara — Theatre Festival',
+    venue: 'Ranga Shankara, JP Nagar, Bengaluru',
+    category: 'theatre',
+    dateTime: new Date(Date.now() + 52 * 86400_000).toISOString(),
+    price: 549,
+    seatsAvailable: 42,
+    bookedSeats: 78,
+  },
 ];
 
 export function Landing() {
@@ -192,6 +225,18 @@ export function Landing() {
           return false;
         }
         if (activeFilters.maxPrice && ev.price > Number(activeFilters.maxPrice)) {
+          return false;
+        }
+        if (
+          activeFilters.startDate &&
+          new Date(ev.dateTime) < new Date(activeFilters.startDate)
+        ) {
+          return false;
+        }
+        if (
+          activeFilters.endDate &&
+          new Date(ev.dateTime) > new Date(activeFilters.endDate)
+        ) {
           return false;
         }
         return true;
@@ -412,7 +457,7 @@ export function Landing() {
         <SearchBar
           filters={filters}
           onChange={setFilters}
-          onSearch={() => loadEvents()}
+          onSearch={(override) => loadEvents(override || filters)}
           onReset={handleReset}
         />
 

@@ -17,3 +17,4 @@ describe('Register', () => {
     expect(screen.getByRole('button', { name: /Send verification code/i })).toBeInTheDocument();
   });
 });
+

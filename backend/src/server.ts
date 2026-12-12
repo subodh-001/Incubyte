@@ -109,9 +109,36 @@ async function bootstrap() {
           price: 599,
           seatsAvailable: 110,
         },
+        {
+          code: 'EVT-NH7-110',
+          name: 'NH7 Weekender — Pune Edition',
+          venue: 'Mahalakshmi Lawns, Pune',
+          category: 'concert',
+          dateTime: new Date(now + 45 * dayMs),
+          price: 1799,
+          seatsAvailable: 88,
+        },
+        {
+          code: 'EVT-PKL-111',
+          name: 'Pro Kabaddi — Bengaluru Bulls Night',
+          venue: 'Kanteerava Indoor Stadium, Bengaluru',
+          category: 'sports',
+          dateTime: new Date(now + 48 * dayMs),
+          price: 749,
+          seatsAvailable: 65,
+        },
+        {
+          code: 'EVT-RANG-112',
+          name: 'Ranga Shankara — Theatre Festival',
+          venue: 'Ranga Shankara, JP Nagar, Bengaluru',
+          category: 'theatre',
+          dateTime: new Date(now + 52 * dayMs),
+          price: 549,
+          seatsAvailable: 42,
+        },
       ],
     });
-    console.log('Seeded 9 sample upcoming Indian events');
+    console.log('Seeded 12 sample upcoming Indian events');
   }
 
   const app = createApp();

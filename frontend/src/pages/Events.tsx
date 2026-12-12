@@ -7,6 +7,14 @@ import { EventCard } from '../components/EventCard';
 import { SearchBar, SearchFilters } from '../components/SearchBar';
 import { EventItem } from '../types';
 
+const categoryPills = [
+  { id: '', label: 'All events' },
+  { id: 'concert', label: 'Concert' },
+  { id: 'conference', label: 'Conference' },
+  { id: 'sports', label: 'Sports' },
+  { id: 'theatre', label: 'Theatre' },
+];
+
 const emptyFilters: SearchFilters = {
   name: '',
   venue: '',
@@ -62,6 +70,12 @@ export function Events() {
     loadEvents(emptyFilters);
   }, []);
 
+  const handleCategorySelect = (category: string) => {
+    const next = { ...filters, category };
+    setFilters(next);
+    loadEvents(next);
+  };
+
   const handleReset = () => {
     setFilters(emptyFilters);
     loadEvents(emptyFilters);
@@ -76,7 +90,7 @@ export function Events() {
         text: `Confirmed ${tickets} ticket(s) for ${selectedEvent.name}`,
       });
       setSelectedEvent(null);
-      loadEvents();
+      loadEvents(filters);
     } catch (err) {
       setBanner({ type: 'error', text: extractErrorMessage(err) });
     }
@@ -84,9 +98,33 @@ export function Events() {
 
   return (
     <div className="max-w-6xl mx-auto px-6 py-8">
-      <div className="mb-6">
-        <h1 className="text-2xl font-semibold text-[#171614]">All upcoming events</h1>
-        <p className="text-sm text-[#5C5852] mt-1">Search by name, venue, category, date, or budget</p>
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+        <div>
+          <h1 className="text-2xl font-semibold text-[#171614]">All upcoming events</h1>
+          <p className="text-sm text-[#5C5852] mt-1">
+            Search by name, venue, category, date, or budget
+          </p>
+        </div>
+
+        <div className="flex flex-wrap gap-1.5">
+          {categoryPills.map((pill) => {
+            const active = filters.category === pill.id;
+            return (
+              <button
+                key={pill.label}
+                type="button"
+                onClick={() => handleCategorySelect(pill.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                  active
+                    ? 'bg-[#171614] text-[#F7F5F0] border-[#171614]'
+                    : 'bg-white text-[#5C5852] border-[#171614]/12 hover:border-[#171614]/30'
+                }`}
+              >
+                {pill.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {banner && (
@@ -109,7 +147,7 @@ export function Events() {
       <SearchBar
         filters={filters}
         onChange={setFilters}
-        onSearch={() => loadEvents()}
+        onSearch={(override) => loadEvents(override || filters)}
         onReset={handleReset}
       />
 

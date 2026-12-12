@@ -1,3 +1,4 @@
+import React from 'react';
 import { RotateCcw, Search } from 'lucide-react';
 
 export interface SearchFilters {
@@ -13,7 +14,7 @@ export interface SearchFilters {
 interface Props {
   filters: SearchFilters;
   onChange: (next: SearchFilters) => void;
-  onSearch: () => void;
+  onSearch: (overrideFilters?: SearchFilters) => void;
   onReset?: () => void;
 }
 
@@ -21,8 +22,22 @@ const inputStyle =
   'px-3 py-2 bg-[#F7F5F0] border border-[#171614]/12 rounded-lg text-sm text-[#171614] placeholder:text-[#847F77] focus:bg-white focus:border-[#171614]/40 focus:outline-none transition-colors';
 
 export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    onSearch();
+  };
+
+  const handleCategoryChange = (category: string) => {
+    const next = { ...filters, category };
+    onChange(next);
+    onSearch(next);
+  };
+
   return (
-    <div className="bg-white p-4 rounded-xl border border-[#171614]/12 mb-6">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-white p-4 rounded-xl border border-[#171614]/12 mb-6"
+    >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <input
           type="text"
@@ -39,11 +54,12 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
           className={inputStyle}
         />
         <select
+          aria-label="Category"
           value={filters.category}
-          onChange={(e) => onChange({ ...filters, category: e.target.value })}
+          onChange={(e) => handleCategoryChange(e.target.value)}
           className={inputStyle}
         >
-          <option value="">All categories</option>
+          <option value="">All events</option>
           <option value="concert">Concert</option>
           <option value="conference">Conference</option>
           <option value="sports">Sports</option>
@@ -83,8 +99,7 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
         />
         <div className="lg:col-span-2 flex gap-2">
           <button
-            type="button"
-            onClick={onSearch}
+            type="submit"
             className="flex-1 flex items-center justify-center gap-2 bg-[#171614] hover:bg-[#2C2A26] text-[#F7F5F0] px-4 py-2 rounded-lg text-sm font-medium transition-colors"
           >
             <Search className="w-4 h-4" strokeWidth={1.5} />
@@ -103,6 +118,6 @@ export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
           )}
         </div>
       </div>
-    </div>
+    </form>
   );
 }
