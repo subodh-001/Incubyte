@@ -84,4 +84,62 @@ describe('Email OTP Verification API (/api/auth)', () => {
 
     expect(res.status).toBe(400);
   });
+
+  describe('Forgot & Reset Password flow', () => {
+    it('resets password with valid OTP and allows login with the new password', async () => {
+      await request(app).post('/api/auth/register').send({
+        name: 'Reset User',
+        email: 'reset@example.com',
+        password: 'OldPassword1!',
+      });
+
+      const forgotRes = await request(app)
+        .post('/api/auth/forgot-password')
+        .send({ email: 'reset@example.com' });
+
+      expect(forgotRes.status).toBe(200);
+      expect(forgotRes.body.devOtp).toMatch(/^\d{6}$/);
+
+      const resetRes = await request(app).post('/api/auth/reset-password').send({
+        email: 'reset@example.com',
+        otp: forgotRes.body.devOtp,
+        newPassword: 'NewPassword2!',
+      });
+
+      expect(resetRes.status).toBe(200);
+
+      const oldLogin = await request(app).post('/api/auth/login').send({
+        email: 'reset@example.com',
+        password: 'OldPassword1!',
+      });
+      expect(oldLogin.status).toBe(401);
+
+      const newLogin = await request(app).post('/api/auth/login').send({
+        email: 'reset@example.com',
+        password: 'NewPassword2!',
+      });
+      expect(newLogin.status).toBe(200);
+      expect(newLogin.body.token).toBeDefined();
+    });
+
+    it('rejects password reset with wrong OTP', async () => {
+      await request(app).post('/api/auth/register').send({
+        name: 'Reset User',
+        email: 'reset2@example.com',
+        password: 'OldPassword1!',
+      });
+
+      await request(app)
+        .post('/api/auth/forgot-password')
+        .send({ email: 'reset2@example.com' });
+
+      const badReset = await request(app).post('/api/auth/reset-password').send({
+        email: 'reset2@example.com',
+        otp: '000000',
+        newPassword: 'NewPassword2!',
+      });
+
+      expect(badReset.status).toBe(400);
+    });
+  });
 });
