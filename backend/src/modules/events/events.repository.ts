@@ -2,6 +2,31 @@ import { Event, Prisma } from '@prisma/client';
 import { prisma } from '../../config/db';
 import { CreateEventInput, SearchEventsFilter, UpdateEventInput } from './events.schema';
 
+export type EventWithBookedSeats = Event & { bookedSeats: number };
+
+async function attachBookedSeats(events: Event[]): Promise<EventWithBookedSeats[]> {
+  if (events.length === 0) return [];
+
+  const grouped = await prisma.booking.groupBy({
+    by: ['eventId'],
+    where: {
+      eventId: { in: events.map((e) => e.id) },
+      status: 'CONFIRMED',
+    },
+    _sum: { tickets: true },
+  });
+
+  const bookedMap = new Map<number, number>();
+  for (const row of grouped) {
+    bookedMap.set(row.eventId, row._sum.tickets ?? 0);
+  }
+
+  return events.map((ev) => ({
+    ...ev,
+    bookedSeats: bookedMap.get(ev.id) ?? 0,
+  }));
+}
+
 export class EventsRepository {
   async findById(id: number): Promise<Event | null> {
     return prisma.event.findUnique({ where: { id } });
@@ -11,14 +36,15 @@ export class EventsRepository {
     return prisma.event.findUnique({ where: { code } });
   }
 
-  async findUpcoming(now: Date): Promise<Event[]> {
-    return prisma.event.findMany({
+  async findUpcoming(now: Date): Promise<EventWithBookedSeats[]> {
+    const events = await prisma.event.findMany({
       where: { dateTime: { gt: now } },
       orderBy: { dateTime: 'asc' },
     });
+    return attachBookedSeats(events);
   }
 
-  async search(now: Date, filter: SearchEventsFilter): Promise<Event[]> {
+  async search(now: Date, filter: SearchEventsFilter): Promise<EventWithBookedSeats[]> {
     const dateFilter: Prisma.DateTimeFilter = { gt: now };
     if (filter.startDate) {
       dateFilter.gte = new Date(filter.startDate);
@@ -45,7 +71,7 @@ export class EventsRepository {
       orderBy: { dateTime: 'asc' },
     });
 
-    return events.filter((ev) => {
+    const filtered = events.filter((ev) => {
       if (filter.name && !ev.name.toLowerCase().includes(filter.name.toLowerCase())) {
         return false;
       }
@@ -57,6 +83,8 @@ export class EventsRepository {
       }
       return true;
     });
+
+    return attachBookedSeats(filtered);
   }
 
   async create(data: CreateEventInput): Promise<Event> {
@@ -98,4 +126,3 @@ export class EventsRepository {
     await prisma.event.delete({ where: { id } });
   }
 }
-

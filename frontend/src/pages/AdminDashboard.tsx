@@ -210,7 +210,9 @@ export function AdminDashboard() {
                   <h3 className="font-bold text-slate-900">{ev.name}</h3>
                 </div>
                 <p className="text-xs text-slate-500">
-                  {ev.venue} • ₹{ev.price} • {ev.seatsAvailable} seats
+                  {ev.venue} • ₹{ev.price} •{' '}
+                  <span className="text-indigo-600 font-medium">{ev.bookedSeats ?? 0} booked</span>{' '}
+                  • {ev.seatsAvailable} left
                 </p>
               </div>
               <div className="flex flex-wrap items-center gap-2">

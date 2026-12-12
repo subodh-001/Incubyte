@@ -19,12 +19,13 @@ export function EventCard({ event, onBookClick, bookLabel }: Props) {
   const isSoldOut = event.seatsAvailable <= 0;
   const isSellingFast = !isSoldOut && event.seatsAvailable <= 25;
   const disabled = isPast || isSoldOut;
+  const booked = event.bookedSeats ?? 0;
+  const totalCapacity = Math.max(1, booked + event.seatsAvailable);
+  const fillPercent = Math.min(100, Math.round((booked / totalCapacity) * 100));
 
   const badgeStyle =
     categoryStyles[event.category.toLowerCase()] ||
     'bg-slate-100 text-slate-700 border-slate-200';
-
-  const capacityPercent = Math.min(100, Math.max(8, Math.round((event.seatsAvailable / 150) * 100)));
 
   return (
     <div className="group bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col justify-between hover:shadow-lg hover:-translate-y-0.5 transition-all duration-200">
@@ -69,9 +70,10 @@ export function EventCard({ event, onBookClick, bookLabel }: Props) {
           </div>
         </div>
 
-        {/* Seat availability progress indicator */}
+        {/* Live Booking & Seat Availability Progress */}
         <div className="mb-4">
           <div className="flex items-center justify-between text-xs mb-1">
+            <span className="font-medium text-indigo-700">{booked} booked</span>
             <span className={isSoldOut ? 'text-red-600 font-semibold' : 'text-slate-500'}>
               {isSoldOut ? 'Sold Out' : `${event.seatsAvailable} seats left`}
             </span>
@@ -80,12 +82,12 @@ export function EventCard({ event, onBookClick, bookLabel }: Props) {
             <div
               className={`h-full rounded-full transition-all duration-300 ${
                 isSoldOut
-                  ? 'bg-red-400 w-full'
+                  ? 'bg-red-500 w-full'
                   : isSellingFast
                     ? 'bg-orange-500'
-                    : 'bg-emerald-500'
+                    : 'bg-indigo-600'
               }`}
-              style={{ width: isSoldOut ? '100%' : `${capacityPercent}%` }}
+              style={{ width: isSoldOut ? '100%' : `${Math.max(4, fillPercent)}%` }}
             />
           </div>
         </div>

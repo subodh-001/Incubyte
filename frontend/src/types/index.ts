@@ -16,6 +16,7 @@ export interface EventItem {
   dateTime: string;
   price: number;
   seatsAvailable: number;
+  bookedSeats?: number;
 }
 
 export interface BookingItem {
