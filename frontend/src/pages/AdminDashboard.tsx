@@ -68,7 +68,10 @@ export function AdminDashboard() {
     }
   };
 
-  const handleDelete = async (id: number) => {
+  const handleDelete = async (id: number, name: string) => {
+    if (!window.confirm(`Are you sure you want to delete "${name}"?`)) {
+      return;
+    }
     try {
       await eventsApi.remove(id);
       setMessage({ type: 'success', text: 'Event deleted.' });
@@ -246,7 +249,7 @@ export function AdminDashboard() {
                   <Edit3 className="w-4 h-4" />
                 </button>
                 <button
-                  onClick={() => handleDelete(ev.id)}
+                  onClick={() => handleDelete(ev.id, ev.name)}
                   className="p-1.5 text-slate-600 hover:text-red-600 rounded"
                   title="Delete"
                 >

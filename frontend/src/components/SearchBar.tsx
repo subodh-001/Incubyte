@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { RotateCcw, Search } from 'lucide-react';
 
 export interface SearchFilters {
   name: string;
@@ -14,9 +14,10 @@ interface Props {
   filters: SearchFilters;
   onChange: (next: SearchFilters) => void;
   onSearch: () => void;
+  onReset?: () => void;
 }
 
-export function SearchBar({ filters, onChange, onSearch }: Props) {
+export function SearchBar({ filters, onChange, onSearch, onReset }: Props) {
   return (
     <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-sm mb-6">
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -48,6 +49,7 @@ export function SearchBar({ filters, onChange, onSearch }: Props) {
         <div className="grid grid-cols-2 gap-2">
           <input
             type="number"
+            min="0"
             placeholder="Min $"
             value={filters.minPrice}
             onChange={(e) => onChange({ ...filters, minPrice: e.target.value })}
@@ -55,6 +57,7 @@ export function SearchBar({ filters, onChange, onSearch }: Props) {
           />
           <input
             type="number"
+            min="0"
             placeholder="Max $"
             value={filters.maxPrice}
             onChange={(e) => onChange({ ...filters, maxPrice: e.target.value })}
@@ -75,16 +78,28 @@ export function SearchBar({ filters, onChange, onSearch }: Props) {
           onChange={(e) => onChange({ ...filters, endDate: e.target.value })}
           className="px-3 py-2 border border-slate-300 rounded-lg text-sm"
         />
-        <button
-          type="button"
-          onClick={onSearch}
-          className="lg:col-span-2 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
-        >
-          <Search className="w-4 h-4" />
-          Search Events
-        </button>
+        <div className="lg:col-span-2 flex gap-2">
+          <button
+            type="button"
+            onClick={onSearch}
+            className="flex-1 flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition"
+          >
+            <Search className="w-4 h-4" />
+            Search Events
+          </button>
+          {onReset && (
+            <button
+              type="button"
+              onClick={onReset}
+              className="flex items-center justify-center gap-1.5 px-3 py-2 border border-slate-300 hover:bg-slate-50 text-slate-700 rounded-lg text-sm font-medium transition"
+              title="Clear filters"
+            >
+              <RotateCcw className="w-4 h-4" />
+              Clear
+            </button>
+          )}
+        </div>
       </div>
     </div>
   );
 }
-

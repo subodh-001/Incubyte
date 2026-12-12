@@ -7,27 +7,48 @@ import { EventCard } from '../components/EventCard';
 import { SearchBar, SearchFilters } from '../components/SearchBar';
 import { EventItem } from '../types';
 
+const emptyFilters: SearchFilters = {
+  name: '',
+  venue: '',
+  category: '',
+  minPrice: '',
+  maxPrice: '',
+  startDate: '',
+  endDate: '',
+};
+
 export function Events() {
   const [events, setEvents] = useState<EventItem[]>([]);
   const [loading, setLoading] = useState(false);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [banner, setBanner] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
-  const [filters, setFilters] = useState<SearchFilters>({
-    name: '',
-    venue: '',
-    category: '',
-    minPrice: '',
-    maxPrice: '',
-    startDate: '',
-    endDate: '',
-  });
+  const [filters, setFilters] = useState<SearchFilters>(emptyFilters);
 
-  const loadEvents = async () => {
+  const loadEvents = async (activeFilters: SearchFilters = filters) => {
+    if (
+      activeFilters.minPrice &&
+      activeFilters.maxPrice &&
+      Number(activeFilters.minPrice) > Number(activeFilters.maxPrice)
+    ) {
+      setBanner({ type: 'error', text: 'Minimum price cannot be greater than maximum price.' });
+      return;
+    }
+
+    if (
+      activeFilters.startDate &&
+      activeFilters.endDate &&
+      new Date(activeFilters.startDate) > new Date(activeFilters.endDate)
+    ) {
+      setBanner({ type: 'error', text: 'Start date cannot be after end date.' });
+      return;
+    }
+
+    setBanner(null);
     setLoading(true);
     try {
-      const hasFilters = Object.values(filters).some((v) => v.trim() !== '');
+      const hasFilters = Object.values(activeFilters).some((v) => v.trim() !== '');
       const list = hasFilters
-        ? await eventsApi.search(filters as unknown as Record<string, string>)
+        ? await eventsApi.search(activeFilters as unknown as Record<string, string>)
         : await eventsApi.getUpcoming();
       setEvents(list);
     } catch (err) {
@@ -38,8 +59,13 @@ export function Events() {
   };
 
   useEffect(() => {
-    loadEvents();
+    loadEvents(emptyFilters);
   }, []);
+
+  const handleReset = () => {
+    setFilters(emptyFilters);
+    loadEvents(emptyFilters);
+  };
 
   const handleConfirmBooking = async (tickets: number) => {
     if (!selectedEvent) return;
@@ -75,7 +101,12 @@ export function Events() {
         </div>
       )}
 
-      <SearchBar filters={filters} onChange={setFilters} onSearch={loadEvents} />
+      <SearchBar
+        filters={filters}
+        onChange={setFilters}
+        onSearch={() => loadEvents()}
+        onReset={handleReset}
+      />
 
       {loading ? (
         <p className="text-slate-500 text-center py-12">Loading events...</p>
@@ -101,4 +132,3 @@ export function Events() {
     </div>
   );
 }
-
