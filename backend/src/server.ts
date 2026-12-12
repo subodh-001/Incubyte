@@ -82,9 +82,36 @@ async function bootstrap() {
           price: 499,
           seatsAvailable: 0,
         },
+        {
+          code: 'EVT-DRPL-707',
+          name: 'DrupalAsia & Open Source Summit',
+          venue: 'NESCO Exhibition Centre, Goregaon, Mumbai',
+          category: 'conference',
+          dateTime: new Date(now + 22 * dayMs),
+          price: 899,
+          seatsAvailable: 85,
+        },
+        {
+          code: 'EVT-INDG-808',
+          name: 'Arijit & Indie Acoustic Live',
+          venue: 'Palace Grounds, Bengaluru',
+          category: 'concert',
+          dateTime: new Date(now + 28 * dayMs),
+          price: 1599,
+          seatsAvailable: 18,
+        },
+        {
+          code: 'EVT-ISL-909',
+          name: 'ISL Super Derby — Mumbai City FC',
+          venue: 'Mumbai Football Arena, Andheri, Mumbai',
+          category: 'sports',
+          dateTime: new Date(now + 35 * dayMs),
+          price: 599,
+          seatsAvailable: 110,
+        },
       ],
     });
-    console.log('Seeded 6 sample upcoming events');
+    console.log('Seeded 9 sample upcoming Indian events');
   }
 
   const app = createApp();
