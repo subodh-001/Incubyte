@@ -73,17 +73,23 @@ npm run dev
 ## Test Report & Coverage
 
 ### Backend (`cd backend && npm run test:coverage`)
-- **Test Suites**: 7 passed, 7 total (`auth`, `events`, `bookings`, `health`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
-- **Tests**: 32 passed, 32 total
+- **Test Suites**: 8 passed, 8 total (`auth`, `events`, `bookings`, `health`, `edge-cases`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
+- **Tests**: 38 passed, 38 total
 - **Coverage**:
-  - **Statements**: **94.78%**
-  - **Branches**: **79.67%**
-  - **Functions**: **100%**
-  - **Lines**: **94.78%**
+  - **Statements**: **92.99%**
+  - **Branches**: **77.48%**
+  - **Functions**: **98.55%**
+  - **Lines**: **92.97%**
 
 ### Frontend (`cd frontend && npm test`)
-- **Test Suites**: 2 passed, 2 total (`EventCard.test.tsx`, `BookModal.test.tsx`)
-- **Tests**: 4 passed, 4 total
+- **Test Suites**: 3 passed, 3 total (`Landing.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
+- **Tests**: 5 passed, 5 total
+
+---
+
+## Production VPS Deployment (PostgreSQL + Docker + Nginx)
+
+See [DEPLOY.md](./DEPLOY.md) for the complete VPS setup using `docker-compose.prod.yml`, PostgreSQL 16, and Nginx reverse proxy (port-isolated for sharing a VPS with other projects).
 
 ---
 
@@ -102,3 +108,4 @@ npm run dev
 ## Screenshots
 
 *(Add screenshots of the Login, Events Dashboard, Book Modal, My Bookings, and Admin Dashboard here before final submission.)*
+
