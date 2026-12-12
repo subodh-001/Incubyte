@@ -2,7 +2,25 @@ import { apiClient } from './client';
 import { BookingItem, EventItem, User } from '../types';
 
 export const authApi = {
-  register: async (payload: { name: string; email: string; password: string }) => {
+  sendOtp: async (email: string) => {
+    const { data } = await apiClient.post<{ message: string; devOtp?: string }>('/auth/send-otp', {
+      email,
+    });
+    return data;
+  },
+  verifyOtp: async (email: string, otp: string) => {
+    const { data } = await apiClient.post<{ verified: boolean; verificationToken: string }>(
+      '/auth/verify-otp',
+      { email, otp }
+    );
+    return data;
+  },
+  register: async (payload: {
+    name: string;
+    email: string;
+    password: string;
+    verificationToken?: string;
+  }) => {
     const { data } = await apiClient.post<{ token: string; user: User }>('/auth/register', payload);
     return data;
   },

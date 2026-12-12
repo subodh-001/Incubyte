@@ -73,17 +73,17 @@ npm run dev
 ## Test Report & Coverage
 
 ### Backend (`cd backend && npm run test:coverage`)
-- **Test Suites**: 8 passed, 8 total (`auth`, `events`, `bookings`, `health`, `edge-cases`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
-- **Tests**: 38 passed, 38 total
+- **Test Suites**: 9 passed, 9 total (`auth`, `otp`, `events`, `bookings`, `health`, `edge-cases`, plus unit tests for `AuthService`, `EventsService`, `BookingsService`)
+- **Tests**: 42 passed, 42 total
 - **Coverage**:
-  - **Statements**: **92.99%**
-  - **Branches**: **77.48%**
-  - **Functions**: **98.55%**
-  - **Lines**: **92.97%**
+  - **Statements**: **91.74%**
+  - **Branches**: **75.53%**
+  - **Functions**: **98.71%**
+  - **Lines**: **92.11%**
 
 ### Frontend (`cd frontend && npm test`)
-- **Test Suites**: 3 passed, 3 total (`Landing.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
-- **Tests**: 5 passed, 5 total
+- **Test Suites**: 4 passed, 4 total (`Landing.test.tsx`, `Register.test.tsx`, `EventCard.test.tsx`, `BookModal.test.tsx`)
+- **Tests**: 6 passed, 6 total
 
 ---
 

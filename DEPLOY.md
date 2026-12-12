@@ -1,25 +1,31 @@
-# VPS Production Deployment Guide (PostgreSQL + Docker + Nginx)
+# VPS Production Deployment Guide (Isolated PostgreSQL + Docker + Nginx)
 
-This setup is isolated so it can run on the same VPS alongside your other projects without port collisions.
+This deployment is **100% isolated** so it will never disturb other production projects or databases running on the same VPS:
+- Dedicated Docker bridge network: `eventify_isolated_net`
+- Dedicated Postgres volume: `eventify_pgdata` (PostgreSQL port `5432` stays internal to the Docker network—NOT exposed on host)
+- Frontend bound only to `127.0.0.1:${APP_PORT:-8088}` so host Nginx can reverse-proxy safely
 
 ## 1. Prepare Environment on Your VPS
 
 ```bash
 cp .env.prod.example .env.prod
-# Edit .env.prod with strong passwords, JWT_SECRET, CORS_ORIGIN, and desired APP_PORT (default 8088)
 ```
 
-## 2. Launch PostgreSQL + Backend + Frontend
+Edit `.env.prod` with:
+- Strong `POSTGRES_PASSWORD`, `JWT_SECRET`, and `ADMIN_PASSWORD`
+- `CORS_ORIGIN=https://events.yourdomain.com`
+- `APP_PORT=8088` (pick any free local port on your VPS)
+- `REQUIRE_EMAIL_OTP=true` and your SMTP credentials (`SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`)
+
+## 2. Launch Isolated Stack
 
 ```bash
 docker compose --env-file .env.prod -f docker-compose.prod.yml up -d --build
 ```
 
-The app will be available on `http://YOUR_VPS_IP:8088` (or whatever `APP_PORT` you configured).
+## 3. Connect Domain & HTTPS on Host Nginx
 
-## 3. Optional: Connect Domain & HTTPS on Host Nginx
-
-If your VPS already runs Nginx for your other projects, add a site config for Eventify:
+Add a site config on your VPS host Nginx:
 
 ```nginx
 server {
@@ -36,7 +42,7 @@ server {
 }
 ```
 
-Then enable SSL with Certbot:
+Enable SSL with Certbot:
 ```bash
 sudo certbot --nginx -d events.yourdomain.com
 ```
