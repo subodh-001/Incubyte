@@ -8,6 +8,11 @@ export function createEventsRouter(): Router {
   const router = Router();
   const controller = new EventsController();
 
+  // Public read-only endpoints for the landing page
+  router.get('/public', controller.listUpcoming);
+  router.get('/public/search', controller.search);
+
+  // Protected event endpoints
   router.use(authenticate);
 
   router.get('/', controller.listUpcoming);
@@ -18,4 +23,3 @@ export function createEventsRouter(): Router {
 
   return router;
 }
-

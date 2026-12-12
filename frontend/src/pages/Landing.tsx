@@ -35,147 +35,13 @@ const emptyFilters: SearchFilters = {
   endDate: '',
 };
 
-const guestShowcaseEvents: EventItem[] = [
-  {
-    id: 101,
-    code: 'EVT-IITB-101',
-    name: 'Techfest IIT Bombay — AI & Robotics Summit',
-    venue: 'IIT Bombay, Powai, Mumbai',
-    category: 'conference',
-    dateTime: new Date(Date.now() + 10 * 86400_000).toISOString(),
-    price: 799,
-    seatsAvailable: 95,
-    bookedSeats: 55,
-  },
-  {
-    id: 102,
-    code: 'EVT-SUNB-202',
-    name: 'Sunburn Arena Live — Mumbai Edition',
-    venue: 'NSCI Dome, Worli, Mumbai',
-    category: 'concert',
-    dateTime: new Date(Date.now() + 18 * 86400_000).toISOString(),
-    price: 1299,
-    seatsAvailable: 140,
-    bookedSeats: 110,
-  },
-  {
-    id: 103,
-    code: 'EVT-WANK-404',
-    name: 'Champions T20 Night Clash — Mumbai',
-    venue: 'Wankhede Stadium, Churchgate, Mumbai',
-    category: 'sports',
-    dateTime: new Date(Date.now() + 25 * 86400_000).toISOString(),
-    price: 1999,
-    seatsAvailable: 22,
-    bookedSeats: 178,
-  },
-  {
-    id: 104,
-    code: 'EVT-NCPA-505',
-    name: 'NCPA Tata Theatre — Contemporary Stage',
-    venue: 'NCPA, Nariman Point, Mumbai',
-    category: 'theatre',
-    dateTime: new Date(Date.now() + 32 * 86400_000).toISOString(),
-    price: 699,
-    seatsAvailable: 38,
-    bookedSeats: 62,
-  },
-  {
-    id: 105,
-    code: 'EVT-GHCI-303',
-    name: 'Grace Hopper Celebration India (GHCI 2027)',
-    venue: 'KTPO Convention Centre, Whitefield, Bengaluru',
-    category: 'conference',
-    dateTime: new Date(Date.now() + 40 * 86400_000).toISOString(),
-    price: 1499,
-    seatsAvailable: 60,
-    bookedSeats: 90,
-  },
-  {
-    id: 106,
-    code: 'EVT-PRTH-606',
-    name: 'Prithvi Theatre — Evening Showcase',
-    venue: 'Prithvi Theatre, Juhu, Mumbai',
-    category: 'theatre',
-    dateTime: new Date(Date.now() + 14 * 86400_000).toISOString(),
-    price: 499,
-    seatsAvailable: 0,
-    bookedSeats: 120,
-  },
-  {
-    id: 107,
-    code: 'EVT-DRPL-707',
-    name: 'DrupalAsia & Open Source Summit',
-    venue: 'NESCO Exhibition Centre, Goregaon, Mumbai',
-    category: 'conference',
-    dateTime: new Date(Date.now() + 22 * 86400_000).toISOString(),
-    price: 899,
-    seatsAvailable: 85,
-    bookedSeats: 40,
-  },
-  {
-    id: 108,
-    code: 'EVT-INDG-808',
-    name: 'Arijit & Indie Acoustic Live',
-    venue: 'Palace Grounds, Bengaluru',
-    category: 'concert',
-    dateTime: new Date(Date.now() + 28 * 86400_000).toISOString(),
-    price: 1599,
-    seatsAvailable: 18,
-    bookedSeats: 182,
-  },
-  {
-    id: 109,
-    code: 'EVT-ISL-909',
-    name: 'ISL Super Derby — Mumbai City FC',
-    venue: 'Mumbai Football Arena, Andheri, Mumbai',
-    category: 'sports',
-    dateTime: new Date(Date.now() + 35 * 86400_000).toISOString(),
-    price: 599,
-    seatsAvailable: 110,
-    bookedSeats: 70,
-  },
-  {
-    id: 110,
-    code: 'EVT-NH7-110',
-    name: 'NH7 Weekender — Pune Edition',
-    venue: 'Mahalakshmi Lawns, Pune',
-    category: 'concert',
-    dateTime: new Date(Date.now() + 45 * 86400_000).toISOString(),
-    price: 1799,
-    seatsAvailable: 88,
-    bookedSeats: 162,
-  },
-  {
-    id: 111,
-    code: 'EVT-PKL-111',
-    name: 'Pro Kabaddi — Bengaluru Bulls Night',
-    venue: 'Kanteerava Indoor Stadium, Bengaluru',
-    category: 'sports',
-    dateTime: new Date(Date.now() + 48 * 86400_000).toISOString(),
-    price: 749,
-    seatsAvailable: 65,
-    bookedSeats: 135,
-  },
-  {
-    id: 112,
-    code: 'EVT-RANG-112',
-    name: 'Ranga Shankara — Theatre Festival',
-    venue: 'Ranga Shankara, JP Nagar, Bengaluru',
-    category: 'theatre',
-    dateTime: new Date(Date.now() + 52 * 86400_000).toISOString(),
-    price: 549,
-    seatsAvailable: 42,
-    bookedSeats: 78,
-  },
-];
-
 export function Landing() {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [events, setEvents] = useState<EventItem[]>(guestShowcaseEvents);
-  const [loading, setLoading] = useState(false);
+  const [events, setEvents] = useState<EventItem[]>([]);
+  const [featuredEvent, setFeaturedEvent] = useState<EventItem | null>(null);
+  const [loading, setLoading] = useState(true);
   const [filters, setFilters] = useState<SearchFilters>(emptyFilters);
   const [selectedEvent, setSelectedEvent] = useState<EventItem | null>(null);
   const [banner, setBanner] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
@@ -200,58 +66,21 @@ export function Landing() {
     }
 
     setBanner(null);
-
-    if (!user) {
-      const filtered = guestShowcaseEvents.filter((ev) => {
-        if (
-          activeFilters.name &&
-          !ev.name.toLowerCase().includes(activeFilters.name.toLowerCase())
-        ) {
-          return false;
-        }
-        if (
-          activeFilters.venue &&
-          !ev.venue.toLowerCase().includes(activeFilters.venue.toLowerCase())
-        ) {
-          return false;
-        }
-        if (
-          activeFilters.category &&
-          ev.category.toLowerCase() !== activeFilters.category.toLowerCase()
-        ) {
-          return false;
-        }
-        if (activeFilters.minPrice && ev.price < Number(activeFilters.minPrice)) {
-          return false;
-        }
-        if (activeFilters.maxPrice && ev.price > Number(activeFilters.maxPrice)) {
-          return false;
-        }
-        if (
-          activeFilters.startDate &&
-          new Date(ev.dateTime) < new Date(activeFilters.startDate)
-        ) {
-          return false;
-        }
-        if (
-          activeFilters.endDate &&
-          new Date(ev.dateTime) > new Date(activeFilters.endDate)
-        ) {
-          return false;
-        }
-        return true;
-      });
-      setEvents(filtered);
-      return;
-    }
-
     setLoading(true);
     try {
       const hasFilters = Object.values(activeFilters).some((v) => v.trim() !== '');
-      const list = hasFilters
-        ? await eventsApi.search(activeFilters as unknown as Record<string, string>)
-        : await eventsApi.getUpcoming();
+      const list = user
+        ? hasFilters
+          ? await eventsApi.search(activeFilters as unknown as Record<string, string>)
+          : await eventsApi.getUpcoming()
+        : hasFilters
+          ? await eventsApi.searchPublic(activeFilters as unknown as Record<string, string>)
+          : await eventsApi.getPublicUpcoming();
+
       setEvents(list);
+      if (!hasFilters) {
+        setFeaturedEvent(list[0] ?? null);
+      }
     } catch (err) {
       setBanner({ type: 'error', text: extractErrorMessage(err) });
     } finally {
@@ -297,23 +126,24 @@ export function Landing() {
     }
   };
 
+  const featuredBooked = featuredEvent?.bookedSeats ?? 0;
+  const featuredTotal = featuredEvent ? featuredBooked + featuredEvent.seatsAvailable : 0;
+
   return (
     <div className="bg-[#F7F5F0] text-[#171614]">
       {/* Editorial Box-Office Hero */}
       <section className="border-b border-[#171614]/10">
         <div className="max-w-6xl mx-auto px-6 py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <div className="lg:col-span-7 space-y-5">
-            <p className="font-mono text-xs text-[#5C5852]">
-              Mumbai • Bengaluru • Live Box Office
-            </p>
+            <p className="font-mono text-xs text-[#5C5852]">Live Event Box Office</p>
 
             <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#171614] leading-[1.12]">
               Reserve seats for concerts, tech summits, sports, and theatre across India
             </h1>
 
             <p className="text-base text-[#5C5852] max-w-xl leading-relaxed">
-              Every seat count updates live as tickets are booked or cancelled. Pick a show below,
-              choose your ticket count, and lock your seats at the listed price.
+              Every seat count updates live from the database as tickets are booked or cancelled.
+              Pick a show below, choose your ticket count, and lock your seats at the listed price.
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">
@@ -353,40 +183,58 @@ export function Landing() {
             </div>
           </div>
 
-          {/* Printed Physical Ticket Stub Visual */}
+          {/* Live Featured Event Ticket Stub from Database */}
           <div className="lg:col-span-5">
             <div className="bg-white rounded-xl border border-[#171614]/15 shadow-[0_6px_24px_rgba(23,22,20,0.06)]">
               <div className="p-6">
-                <div className="flex items-center justify-between border-b border-[#171614]/10 pb-4 mb-4">
-                  <div>
-                    <span className="font-mono text-xs text-[#847F77]">Admit Two • Section A</span>
-                    <h2 className="text-lg font-semibold text-[#171614] mt-0.5">
-                      Techfest IIT Bombay
-                    </h2>
-                  </div>
-                  <span className="font-mono text-xs px-2 py-1 rounded bg-[#15803D]/10 text-[#15803D]">
-                    Confirmed
-                  </span>
-                </div>
+                {featuredEvent ? (
+                  <>
+                    <div className="flex items-center justify-between border-b border-[#171614]/10 pb-4 mb-4">
+                      <div>
+                        <span className="font-mono text-xs text-[#847F77]">Next upcoming</span>
+                        <h2 className="text-lg font-semibold text-[#171614] mt-0.5">
+                          {featuredEvent.name}
+                        </h2>
+                      </div>
+                      <span
+                        className={`font-mono text-xs px-2 py-1 rounded ${
+                          featuredEvent.seatsAvailable > 0
+                            ? 'bg-[#15803D]/10 text-[#15803D]'
+                            : 'bg-[#B42318]/10 text-[#B42318]'
+                        }`}
+                      >
+                        {featuredEvent.seatsAvailable > 0 ? 'Available' : 'Sold out'}
+                      </span>
+                    </div>
 
-                <div className="grid grid-cols-2 gap-4 text-sm">
-                  <div>
-                    <span className="text-xs text-[#847F77] block">Venue</span>
-                    <span className="font-medium text-[#171614]">IIT Bombay, Powai</span>
+                    <div className="grid grid-cols-2 gap-4 text-sm">
+                      <div>
+                        <span className="text-xs text-[#847F77] block">Venue</span>
+                        <span className="font-medium text-[#171614]">{featuredEvent.venue}</span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-[#847F77] block">Event code</span>
+                        <span className="font-mono text-[#171614]">{featuredEvent.code}</span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-[#847F77] block">Booked / capacity</span>
+                        <span className="tabular-nums font-medium text-[#171614]">
+                          {featuredBooked} / {featuredTotal}
+                        </span>
+                      </div>
+                      <div>
+                        <span className="text-xs text-[#847F77] block">Ticket price</span>
+                        <span className="tabular-nums font-semibold text-[#C84323]">
+                          ₹{featuredEvent.price.toLocaleString('en-IN')}
+                        </span>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <div className="py-6 text-center text-sm text-[#5C5852]">
+                    No upcoming events published yet
                   </div>
-                  <div>
-                    <span className="text-xs text-[#847F77] block">Event code</span>
-                    <span className="font-mono text-[#171614]">EVT-IITB-101</span>
-                  </div>
-                  <div>
-                    <span className="text-xs text-[#847F77] block">Booked seats</span>
-                    <span className="tabular-nums font-medium text-[#171614]">55 / 150</span>
-                  </div>
-                  <div>
-                    <span className="text-xs text-[#847F77] block">Price per seat</span>
-                    <span className="tabular-nums font-semibold text-[#C84323]">₹799</span>
-                  </div>
-                </div>
+                )}
               </div>
 
               <div className="relative flex items-center px-3">
@@ -412,7 +260,7 @@ export function Landing() {
             <p className="text-sm text-[#5C5852] mt-1">
               {user
                 ? 'Choose an event below to reserve tickets'
-                : 'Previewing 9 upcoming events — sign in to book tickets'}
+                : 'Live schedule from the box office — sign in to reserve seats'}
             </p>
           </div>
 
@@ -463,7 +311,7 @@ export function Landing() {
 
         {loading ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3, 4, 5, 6].map((n) => (
+            {[1, 2, 3].map((n) => (
               <div
                 key={n}
                 className="h-60 rounded-xl bg-white border border-[#171614]/10 p-5"
@@ -472,14 +320,16 @@ export function Landing() {
           </div>
         ) : events.length === 0 ? (
           <div className="text-center py-12 bg-white rounded-xl border border-[#171614]/12 text-[#5C5852] text-sm">
-            No upcoming events match your search.{' '}
-            <button
-              type="button"
-              onClick={handleReset}
-              className="text-[#C84323] font-medium hover:underline ml-1"
-            >
-              Reset filters
-            </button>
+            No upcoming events found.{' '}
+            {Object.values(filters).some((v) => v.trim() !== '') && (
+              <button
+                type="button"
+                onClick={handleReset}
+                className="text-[#C84323] font-medium hover:underline ml-1"
+              >
+                Reset filters
+              </button>
+            )}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

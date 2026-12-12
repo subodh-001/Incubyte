@@ -31,6 +31,19 @@ export const authApi = {
 };
 
 export const eventsApi = {
+  getPublicUpcoming: async () => {
+    const { data } = await apiClient.get<{ events: EventItem[] }>('/events/public');
+    return data.events;
+  },
+  searchPublic: async (params: Record<string, string>) => {
+    const cleanParams = Object.fromEntries(
+      Object.entries(params).filter(([, v]) => v.trim() !== '')
+    );
+    const { data } = await apiClient.get<{ events: EventItem[] }>('/events/public/search', {
+      params: cleanParams,
+    });
+    return data.events;
+  },
   getUpcoming: async () => {
     const { data } = await apiClient.get<{ events: EventItem[] }>('/events');
     return data.events;

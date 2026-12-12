@@ -84,9 +84,20 @@ describe('Events API (/api/events)', () => {
       expect(res.body.events[0].code).toBe('EVT-UP');
     });
 
-    it('rejects unauthenticated requests with 401', async () => {
+    it('rejects unauthenticated requests to /api/events with 401', async () => {
       const res = await request(app).get('/api/events');
       expect(res.status).toBe(401);
+    });
+
+    it('returns upcoming events on public read-only /api/events/public without auth', async () => {
+      await createTestEvent({
+        code: 'EVT-PUB',
+        dateTime: new Date(Date.now() + 86400000),
+      });
+      const res = await request(app).get('/api/events/public');
+      expect(res.status).toBe(200);
+      expect(res.body.events).toHaveLength(1);
+      expect(res.body.events[0].code).toBe('EVT-PUB');
     });
   });
 
