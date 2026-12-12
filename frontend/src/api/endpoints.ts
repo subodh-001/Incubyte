@@ -63,3 +63,4 @@ export const bookingsApi = {
     return data.booking;
   },
 };
+

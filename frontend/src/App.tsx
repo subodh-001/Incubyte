@@ -4,6 +4,7 @@ import { ProtectedRoute } from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { AdminDashboard } from './pages/AdminDashboard';
 import { Events } from './pages/Events';
+import { Landing } from './pages/Landing';
 import { Login } from './pages/Login';
 import { MyBookings } from './pages/MyBookings';
 import { Register } from './pages/Register';
@@ -15,10 +16,11 @@ export default function App() {
         <div className="min-h-screen bg-slate-50">
           <Navbar />
           <Routes>
+            <Route path="/" element={<Landing />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
             <Route
-              path="/"
+              path="/events"
               element={
                 <ProtectedRoute>
                   <Events />

@@ -41,3 +41,4 @@ describe('EventCard', () => {
     expect(btn).toBeDisabled();
   });
 });
+

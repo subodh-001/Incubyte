@@ -70,3 +70,4 @@ export function BookModal({ event, onClose, onConfirm }: Props) {
     </div>
   );
 }
+

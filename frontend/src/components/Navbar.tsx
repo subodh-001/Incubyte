@@ -7,8 +7,6 @@ export function Navbar() {
   const location = useLocation();
   const navigate = useNavigate();
 
-  if (!user) return null;
-
   const linkClass = (path: string) =>
     `px-3 py-1.5 rounded-lg text-sm font-medium transition ${
       location.pathname === path
@@ -18,7 +16,7 @@ export function Navbar() {
 
   const handleLogout = () => {
     logoutUser();
-    navigate('/login');
+    navigate('/');
   };
 
   return (
@@ -29,34 +27,55 @@ export function Navbar() {
             <Ticket className="w-5 h-5 text-indigo-600" />
             <span>Eventify</span>
           </Link>
-          <nav className="flex items-center gap-1">
-            <Link to="/" className={linkClass('/')}>
-              Upcoming Events
-            </Link>
-            <Link to="/bookings" className={linkClass('/bookings')}>
-              My Bookings
-            </Link>
-            {user.role === 'ADMIN' && (
-              <Link to="/admin" className={`${linkClass('/admin')} flex items-center gap-1`}>
-                <Shield className="w-4 h-4" />
-                Admin
+          {user && (
+            <nav className="flex items-center gap-1">
+              <Link to="/events" className={linkClass('/events')}>
+                Upcoming Events
               </Link>
-            )}
-          </nav>
+              <Link to="/bookings" className={linkClass('/bookings')}>
+                My Bookings
+              </Link>
+              {user.role === 'ADMIN' && (
+                <Link to="/admin" className={`${linkClass('/admin')} flex items-center gap-1`}>
+                  <Shield className="w-4 h-4" />
+                  Admin
+                </Link>
+              )}
+            </nav>
+          )}
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="text-sm text-slate-600 hidden sm:inline">
-            {user.name}{' '}
-            <span className="text-xs px-2 py-0.5 bg-slate-100 rounded-full">{user.role}</span>
-          </span>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
-          >
-            <LogOut className="w-4 h-4" />
-            Logout
-          </button>
+          {user ? (
+            <>
+              <span className="text-sm text-slate-600 hidden sm:inline">
+                {user.name}{' '}
+                <span className="text-xs px-2 py-0.5 bg-slate-100 rounded-full">{user.role}</span>
+              </span>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-1.5 px-3 py-1.5 text-sm text-slate-600 hover:text-red-600 hover:bg-red-50 rounded-lg transition"
+              >
+                <LogOut className="w-4 h-4" />
+                Logout
+              </button>
+            </>
+          ) : (
+            <>
+              <Link
+                to="/login"
+                className="px-3 py-1.5 text-sm font-medium text-slate-700 hover:text-slate-900 rounded-lg transition"
+              >
+                Sign In
+              </Link>
+              <Link
+                to="/register"
+                className="px-4 py-1.5 text-sm font-medium bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition"
+              >
+                Get Started
+              </Link>
+            </>
+          )}
         </div>
       </div>
     </header>

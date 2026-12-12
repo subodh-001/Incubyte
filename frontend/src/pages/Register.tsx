@@ -19,14 +19,14 @@ export function Register() {
     try {
       const res = await authApi.register({ name, email, password });
       loginUser(res.token, res.user);
-      navigate('/');
+      navigate('/events');
     } catch (err) {
       setError(extractErrorMessage(err));
     }
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-4">
+    <div className="min-h-[calc(100vh-4rem)] flex items-center justify-center bg-gradient-to-br from-indigo-50 via-white to-slate-100 p-4">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-slate-200 p-8">
         <div className="flex items-center gap-2 mb-6">
           <div className="p-2 bg-indigo-600 rounded-lg text-white">
@@ -97,3 +97,4 @@ export function Register() {
     </div>
   );
 }
+

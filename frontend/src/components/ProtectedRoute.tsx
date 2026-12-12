@@ -16,8 +16,9 @@ export function ProtectedRoute({
   }
 
   if (adminOnly && user.role !== 'ADMIN') {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/events" replace />;
   }
 
   return <>{children}</>;
 }
+

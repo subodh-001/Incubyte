@@ -56,3 +56,4 @@ export function EventCard({ event, onBookClick }: Props) {
     </div>
   );
 }
+

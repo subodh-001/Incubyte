@@ -28,3 +28,4 @@ export interface BookingItem {
   status: 'CONFIRMED' | 'CANCELLED';
   event: EventItem;
 }
+

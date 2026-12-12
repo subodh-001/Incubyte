@@ -87,3 +87,4 @@ export function SearchBar({ filters, onChange, onSearch }: Props) {
     </div>
   );
 }
+
