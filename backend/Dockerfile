@@ -8,7 +8,7 @@ COPY prisma ./prisma
 RUN cp prisma/schema.postgresql.prisma prisma/schema.prisma
 RUN npx prisma generate
 
-COPY tsconfig.json ./
+COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build
 
@@ -27,3 +27,4 @@ COPY --from=builder /app/dist ./dist
 
 EXPOSE 4000
 CMD ["sh", "-c", "npx prisma db push && node dist/server.js"]
+
