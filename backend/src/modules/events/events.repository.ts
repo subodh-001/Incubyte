@@ -88,7 +88,14 @@ export class EventsRepository {
     });
   }
 
+  async countConfirmedBookings(eventId: number): Promise<number> {
+    return prisma.booking.count({
+      where: { eventId, status: 'CONFIRMED' },
+    });
+  }
+
   async delete(id: number): Promise<void> {
     await prisma.event.delete({ where: { id } });
   }
 }
+

@@ -12,3 +12,4 @@ export function createAuthRouter(): Router {
 
   return router;
 }
+

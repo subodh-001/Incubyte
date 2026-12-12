@@ -18,20 +18,24 @@ export class EventsController {
   search = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { name, venue, category, startDate, endDate, minPrice, maxPrice } = req.query;
+
+      const parseNumericQuery = (raw: unknown, field: string): number | undefined => {
+        if (typeof raw !== 'string' || raw.trim() === '') return undefined;
+        const n = Number(raw);
+        if (Number.isNaN(n) || n < 0) {
+          throw new BadRequestError(`${field} must be a non-negative number`);
+        }
+        return n;
+      };
+
       const filter: SearchEventsFilter = {
         name: typeof name === 'string' && name.trim() ? name.trim() : undefined,
         venue: typeof venue === 'string' && venue.trim() ? venue.trim() : undefined,
         category: typeof category === 'string' && category.trim() ? category.trim() : undefined,
         startDate: typeof startDate === 'string' && startDate.trim() ? startDate.trim() : undefined,
         endDate: typeof endDate === 'string' && endDate.trim() ? endDate.trim() : undefined,
-        minPrice:
-          typeof minPrice === 'string' && minPrice.trim() !== '' && !Number.isNaN(Number(minPrice))
-            ? Number(minPrice)
-            : undefined,
-        maxPrice:
-          typeof maxPrice === 'string' && maxPrice.trim() !== '' && !Number.isNaN(Number(maxPrice))
-            ? Number(maxPrice)
-            : undefined,
+        minPrice: parseNumericQuery(minPrice, 'minPrice'),
+        maxPrice: parseNumericQuery(maxPrice, 'maxPrice'),
       };
       const events = await this.eventsService.searchEvents(filter);
       res.json({ events });
@@ -75,3 +79,4 @@ export class EventsController {
     }
   };
 }
+

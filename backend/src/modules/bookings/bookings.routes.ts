@@ -8,17 +8,16 @@ export function createBookingsRouter(): Router {
   const router = Router();
   const controller = new BookingsController();
 
-  router.use(authenticate);
-
   router.post(
     '/events/:id/add-seats',
+    authenticate,
     requireAdmin,
     validateBody(addSeatsSchema),
     controller.addSeats
   );
-  router.post('/events/:id/book', validateBody(bookTicketsSchema), controller.book);
-  router.get('/bookings/me', controller.myBookings);
-  router.post('/bookings/:id/cancel', controller.cancel);
+  router.post('/events/:id/book', authenticate, validateBody(bookTicketsSchema), controller.book);
+  router.get('/bookings/me', authenticate, controller.myBookings);
+  router.post('/bookings/:id/cancel', authenticate, controller.cancel);
 
   return router;
 }

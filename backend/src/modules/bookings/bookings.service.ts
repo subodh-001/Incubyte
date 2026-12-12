@@ -66,3 +66,4 @@ export class BookingsService {
     return this.repo.cancelBookingTransactional(booking.id, booking.eventId, booking.tickets);
   }
 }
+

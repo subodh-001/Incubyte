@@ -88,9 +88,20 @@ async function bootstrap() {
   }
 
   const app = createApp();
-  app.listen(env.PORT, () => {
+  const server = app.listen(env.PORT, () => {
     console.log(`Eventify API running on http://localhost:${env.PORT}`);
   });
+
+  const shutdown = async () => {
+    console.log('Shutting down gracefully...');
+    server.close(async () => {
+      await prisma.$disconnect();
+      process.exit(0);
+    });
+  };
+
+  process.on('SIGINT', shutdown);
+  process.on('SIGTERM', shutdown);
 }
 
 bootstrap().catch((err) => {

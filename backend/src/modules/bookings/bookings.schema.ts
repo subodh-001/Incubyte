@@ -13,3 +13,4 @@ export const addSeatsSchema = z.object({
     .int('Seats must be a whole number')
     .min(1, 'At least 1 seat is required'),
 });
+
