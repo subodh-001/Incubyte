@@ -87,6 +87,13 @@ export const bookingsApi = {
     const { data } = await apiClient.get<{ bookings: BookingItem[] }>('/bookings/me');
     return data.bookings;
   },
+  getAdminBookings: async () => {
+    const { data } = await apiClient.get<{
+      bookings: import('../types').AdminBookingItem[];
+      summary: import('../types').AdminSummary;
+    }>('/bookings/admin');
+    return data;
+  },
   cancel: async (bookingId: number) => {
     const { data } = await apiClient.post<{ booking: BookingItem }>(
       `/bookings/${bookingId}/cancel`

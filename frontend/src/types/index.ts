@@ -31,3 +31,17 @@ export interface BookingItem {
   event: EventItem;
 }
 
+export interface AdminBookingItem extends BookingItem {
+  user: {
+    id: number;
+    name: string;
+    email: string;
+  };
+}
+
+export interface AdminSummary {
+  totalBookings: number;
+  confirmedTickets: number;
+  totalRevenue: number;
+}
+
