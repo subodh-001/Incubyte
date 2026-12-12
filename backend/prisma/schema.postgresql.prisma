@@ -8,13 +8,26 @@ datasource db {
 }
 
 model User {
-  id           Int       @id @default(autoincrement())
-  name         String
-  email        String    @unique
-  passwordHash String
-  role         String    @default("USER")
-  createdAt    DateTime  @default(now())
-  bookings     Booking[]
+  id            Int       @id @default(autoincrement())
+  name          String
+  email         String    @unique
+  passwordHash  String
+  role          String    @default("USER")
+  emailVerified Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  bookings      Booking[]
+}
+
+model OtpVerification {
+  id         Int       @id @default(autoincrement())
+  email      String
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int       @default(0)
+  verifiedAt DateTime?
+  createdAt  DateTime  @default(now())
+
+  @@index([email])
 }
 
 model Event {
@@ -42,3 +55,4 @@ model Booking {
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
 }
+

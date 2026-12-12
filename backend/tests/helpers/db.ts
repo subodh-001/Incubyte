@@ -4,6 +4,7 @@ import bcrypt from 'bcryptjs';
 export async function resetDatabase() {
   await prisma.booking.deleteMany();
   await prisma.event.deleteMany();
+  await prisma.otpVerification.deleteMany();
   await prisma.user.deleteMany();
 }
 
@@ -45,3 +46,4 @@ export async function createTestEvent(overrides: Partial<{
     },
   });
 }
+
